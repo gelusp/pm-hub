@@ -343,6 +343,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
           <div class="submenu-item" id="item-hangar-sl6" onclick="goModule('hangar','sl6')">
             <i class="ti ti-file-invoice" style="color:#1E8449"></i> SL6 — Execuție
           </div>
+          <div class="submenu-item" id="item-hangar-sl7" onclick="goModule('hangar','sl7')">
+            <i class="ti ti-file-invoice" style="color:#B7950B"></i> SL7 — Execuție
+          </div>
         </div>
         <div class="submenu-item" id="item-hangar-analize" onclick="toggleSubSub('hangar-analize')">
           <i class="ti ti-file-analytics" style="color:#2E7D32"></i> Analize Comparative
@@ -792,6 +795,7 @@ function goModule(proj, module) {
   else if (module === 'sl4') renderSL4(proj);
   else if (module === 'sl5') renderSL5(proj);
   else if (module === 'sl6') renderSL6(proj);
+  else if (module === 'sl7') renderSL7(proj);
   else if (module === 'an21') renderAn21(proj);
   else if (module === 'anpref') renderAnPref(proj);
   else if (module === 'anconfmetal') renderConfMetalice(proj);
@@ -1253,6 +1257,31 @@ function renderAcademiaAnalizaOferta() {
 }
 
 var DOCS_BENEF_ACADEMIA = [
+  { k:202612065, d:'06.12.2026', cat:'BENEFICIAR', nr:'P.O. 02192-02.04-015 (A-N2810) · Extras',
+    titlu:'Procedura de acces în unitate — Extras din Procedura operațională privind accesul personalului și autovehiculelor operatorilor economici contractanți în obiectivul militar Academia Navală',
+    desc:'Extras (10 pagini, NECLASIFICAT) din procedura operațională P.O. 02192-02.04-015, aplicabilă de la 19.06.2023. Acces pietonal și auto numai prin Punctul de Control nr. 3 (str. Slt. Bogdan Vasile), numai pentru persoanele și autovehiculele înscrise în tabelele avizate de șeful structurii de securitate și aprobate de Comandant. Tabelele (Anexa 1 și Anexa 3) se transmit editabil pe email la structura.securitate@anmb.ro; fiecare operator desemnează șefi de echipă care primesc permis personalizat (Anexa 2) și răspund de accesul și itinerariile echipei; autovehiculele primesc permis auto (Anexa 4) și intră cu permisul la vedere în parbriz, prin recunoașterea numărului de înmatriculare. Acces numai în programul de lucru declarat în tabel; cetățenii străini — verificare de cel puțin 15 zile calendaristice; control de identitate și bagaje la fiecare intrare/ieșire; intrarea prin alt loc decât poarta pietonală se tratează ca efracție. Organizarea de șantier: împrejmuire proprie și un singur punct de acces; dacă este lipită de gardul perimetral, poartă de acces temporară spre exterior, fără comunicare cu interiorul obiectivului. Solicitările de acces se transmit în timp util, în programul instituției (luni-vineri 07:30-15:30), iar orice modificare (persoane/autovehicule noi sau încetarea activității) se comunică de îndată. Notă: numele fișierului are data 19.06.2022, iar documentul indică 19.06.2023.',
+    color:'#1A5276', bg:'#EBF5FB', icon:'ti-shield-lock',
+    url:'https://drive.google.com/file/d/1yr36gp6BexmDkJueB6yUDLRf_vL1XaPF/view?usp=sharing' },
+  { k:202612064, d:'06.12.2026', cat:'BENEFICIAR', nr:'P.O. 02192-02.04-015 (A-N2810) · Anexa 1',
+    titlu:'Anexa 1 la procedura de acces — Model tabel nominal cu personalul operatorului economic care are acces în obiectiv (document editabil)',
+    desc:'Model editabil (.doc) pe antetul operatorului economic, cu blocuri de aprobare (Comandantul/Rectorul Academiei Navale) și de avizare (șeful structurii de securitate). Tabelul nominal conține: activitatea/serviciul prestat, perioada, apoi lista pe echipe (Echipa 1, 2, 3, cu șef de echipă desemnat), cu nume și prenume, serie CI și observații, plus persoana de contact a operatorului (nume, telefon, email). Se completează și se trimite pe email la structura.securitate@anmb.ro; șefii de echipă primesc ulterior permisul personalizat (Anexa 2). Necesar pentru fiecare modificare a listei de personal.',
+    color:'#1A5276', bg:'#EBF5FB', icon:'ti-users',
+    url:'https://docs.google.com/document/d/19QVr8hzwj3y-45rj-DIkrO5spAd9avV70dNxlgysQhA/edit?usp=sharing' },
+  { k:202612063, d:'06.12.2026', cat:'BENEFICIAR', nr:'P.O. 02192-02.04-015 (A-N2810) · Anexa 2',
+    titlu:'Anexa 2 la procedura de acces — Model permis de acces pietonal personalizat pentru operatori economici (față/verso)',
+    desc:'Model de permis pietonal emis de structura de securitate șefilor de echipă ai operatorului economic. Față: Academia Navală „Mircea cel Bătrân”, „Permis acces operatori economici” și numele firmei. Verso: interdicția deplasării individuale în alte locuri decât cele pentru care s-a primit acces și pe alte itinerarii decât cele indicate; accesul în/din obiectiv se face numai pe poarta pietonală de la Punctul de control nr. 3 din str. Slt. Bogdan Vasile; permisul se returnează la finalizarea activității în obiectiv. Document informativ (model) — permisele reale le emite structura de securitate.',
+    color:'#1A5276', bg:'#EBF5FB', icon:'ti-id-badge-2',
+    url:'https://drive.google.com/file/d/1Q6RotCXSWkwzjVcSK1Xpn19nCpdR2ZIS/view?usp=sharing' },
+  { k:202612062, d:'06.12.2026', cat:'BENEFICIAR', nr:'P.O. 02192-02.04-015 (A-N2810) · Anexa 3',
+    titlu:'Anexa 3 la procedura de acces — Model tabel nominal cu autovehiculele/utilajele operatorului economic care au acces în obiectiv (document editabil)',
+    desc:'Model editabil (.doc) pe antetul operatorului economic, cu aceleași blocuri de aprobare și avizare ca Anexa 1. Tabelul conține, pentru fiecare autovehicul/utilaj: tipul, marca, modelul, numărul de înmatriculare, proprietarul și observații (de exemplu „închiriat”), plus persoana de contact a operatorului. Se trimite pe email la structura.securitate@anmb.ro; vehiculele aprobate sunt înrolate în sistemul electronic de control acces și primesc permis auto (Anexa 4).',
+    color:'#1A5276', bg:'#EBF5FB', icon:'ti-truck',
+    url:'https://docs.google.com/document/d/1t2G2vy1KXe6yXg8WwGXx0ysESlV7Bgg-fmItmFjExNc/edit?usp=sharing' },
+  { k:202612061, d:'06.12.2026', cat:'BENEFICIAR', nr:'P.O. 02192-02.04-015 (A-N2810) · Anexa 4',
+    titlu:'Anexa 4 la procedura de acces — Model permis de acces auto pentru agenți economici (autovehicule/utilaje)',
+    desc:'Model de permis auto emis de structura de securitate: număr de înmatriculare, numele șoferului, perioada determinată (de la/până la, dată și oră), locul și scopul accesului; pentru accesul punctual se completează de subofițerul de serviciu pe punctul de control (SSPC-3). Permisul se afișează la vedere în parbriz; accesul se face prin recunoașterea automată a numărului de înmatriculare. La pierdere sau deteriorare, reprezentantul operatorului contactează structura de securitate prin responsabilul de contract. Document informativ (model).',
+    color:'#1A5276', bg:'#EBF5FB', icon:'ti-car',
+    url:'https://drive.google.com/file/d/1dAIGpmRnroqHxatSBvT60ZT6GGMFtXEL/view?usp=sharing' },
   { k:202611161, d:'16.11.2026', cat:'SUPERVIZOR', nr:'GHL-83/IE-8898/16.11.2026',
     titlu:'Minuta ședinței de deschidere a serviciilor de proiectare — transmisă prin e-mail de Supervizor (GHALLARD SYS)',
     desc:'Minuta ședinței de deschidere a serviciilor de proiectare, desfășurată la 16.11.2026, ora 11:00, la sediul UM 02192 Constanța și transmisă prin e-mail de către Supervizor, S.C. GHALLARD SYS S.R.L.; nr. înreg. GHL-83/IE-8898/16.11.2026. Obiectiv: „Realizare pavilion nou bloc alimentar și sală de mese din cazarma 1369 Constanța”, cod 2024-I-1369 B.A; Investitor UM 02192 Constanța (Academia Navală „Mircea cel Bătrân”); Antreprenor Asocierea EREN CONS (lider) – ICCO INSTAL – BEMEL AG; contract lucrări AP 7189/21.09.2026; Supervizor GHALLARD SYS (contract subsecvent A 7106/19.12.2023). Prezenți 12 persoane: Investitor (Academia Navală) – Lt. cdor Schipor C., Pcc Georgiana Piciu, Ana-Maria Tărăbuș, Cătălina Olteanu; Proiectant (BEMEL AG) – Robert Popa, Cristian Nicola, Andreea Ivănescu, Alexandru Ghiuș; Antreprenor (EREN CONS) – Gelu Spătaru și Alexandru Ene; Supervizor (GHALLARD SYS) – Florian Militaru și Felicia Martin. Puncte consemnate: (01/02) echipa Consultantului/Supervizorului — manager contract Gabriela Alexandru, QA/materiale/laborator Maria Mocanu, inginer cantități Viorica Gheorghe, SSM Dragoș Bucea; diriginți de șantier Florian Militaru (2.2 construcții civile cat. C), Felicia Martin (3.1–3.3 drumuri/poduri), Karmen Țigănilă (6.1 apă-canal), Grigore Ivanov (9.1 rețele electrice), topograf și geotehnician Mihai Petrescu; Investitorul a comunicat că echipa Consultantului îndeplinește sarcinile Supervizorului; (01/03) Reprezentantul Antreprenorului ing. Gelu Spătaru; experți cheie arh. Monica Nicula (Șef de proiect), Cristian Nicula (construcții civile), Valentin Dima (instalații electrice); experți non-cheie Florin Rusu (CF/drumuri/poduri), Ionuț Toma (HVAC), Alexandru Ghiuș (sanitare), Mihai Hîrsulescu (geotehnic), Daniela Sofian (gaze naturale), Mihaela Onofrei (audit energetic), Gabriela Marinescu (devize); verificatori de proiect Daciana Daraban, Mircea Boldișor, Gheorghe Diaconescu, Gabriel Ivan, Sergiu Popovici; orice înlocuire a personalului cheie se face cu consimțământul prealabil al Investitorului; (01/04) documentele contractului: AP 7189/21.09.2026, oferta antreprenorului, caietul de sarcini, documentația SF; (01/05) data începerii proiectării și execuției 05.11.2026 (cf. Ordin ACZ-N 881/05.11.2026), proiectarea 4 luni de la ordin → finalizare servicii de proiectare 05.03.2027; Antreprenorul transmite Programul de execuție detaliat și, în primele 10 zile ale fiecărei luni, graficul fizic și valoric actualizat; (01/06) la 10.11.2026 Antreprenorul a constituit garanția de bună execuție prin rețineri succesive, în contul RO84TRAZ131530101017669X, Trezoreria Municipiului Constanța — DE VERIFICAT: documentul de trezorerie din registru indică un cont de garanții la Trezoreria Brașov (simbol 530101) constituit prin depunere 0,5%, nu prin rețineri succesive la Constanța; (01/07) Antreprenorul transmite Investitorului și Supervizorului toate asigurările constituite; (01/08) corespondența oficială — Investitor UM 02192 (infrastructura@anmb.ro), Supervizor GHALLARD SYS (secretariat@ghallard.ro, office@ghallard.ro), Antreprenor (engrup@eren.ro); scrisorile sunt oficiale dacă se transmit prin fax sau e-mail către toate părțile implicate.',
@@ -3349,7 +3378,7 @@ var DOCB_TEME = [
   {n:'Penalități', kw:['penalit']},
   {n:'Personal cheie', kw:['expert cheie','sef de santier','personal cheie','pepine']},
   {n:'Ajustare / indexare preț', kw:['ajustare','indexare','48.5','actualizare pret']},
-  {n:'Situații de lucrări', kw:['situatii de lucrari','situatie de lucrari',' sl1',' sl2',' sl3',' sl4',' sl5',' sl6']},
+  {n:'Situații de lucrări', kw:['situatii de lucrari','situatie de lucrari',' sl1',' sl2',' sl3',' sl4',' sl5',' sl6',' sl7']},
   {n:'Constatări / dispoziții', kw:['act de constatare','constatare','dispozitie de santier']},
   {n:'Proiectare / PT', kw:['proiectant','pth','dde','triptic','predare pt']},
   {n:'Asigurare / contract', kw:['asigurare','polita','salubritate','act aditional']}
@@ -5144,7 +5173,7 @@ var PREV = {
   facturat: 1346707,          // facturi client emise (QV): ERN0182 647.203 + ERN0219 699.504
   deIntocmit: 683611,         // facturi de întocmit (FDI) către client
   noteContabile: 2960332,     // note contabile diverse (venit recunoscut, lucrări în curs)
-  realizatSL: 5791700,        // valoare lucrări SL1–SL6 (incl. SL6 noiembrie 2026), fără TVA
+  realizatSL: 5979568,        // valoare lucrări SL1–SL7 (incl. SL7 decembrie 2026), fără TVA
   contractBase: 19305182.02,  // contract după AA2
   buget: 17075952,            // Deviz General intern (cost țintă)
   indexareReal: 447788.59,    // ajustări SL2+SL3+SL4 DEFINITIVE (48.5): 95.930,30 + 112.446,41 + 239.411,87
@@ -5200,10 +5229,11 @@ var MR_IDX = [
   {k:'sl3', n:'SL3 — execuție (DEFINITIV)', baza:699504.28, an:1.160751566, v:112446.41, st:'definitiv', src:'In iul.2026 = 166,80 final (rectificat), Buletin 08/2026'},
   {k:'sl4', n:'SL4 — execuție (DEFINITIV)', baza:1427530.55, an:1.167710508, v:239411.87, st:'definitiv', src:'In aug.2026 = 167,80 final (rectificat), Buletin 09/2026'},
   {k:'sl5', n:'SL5 — execuție (provizoriu, uz intern)', baza:251427.52, an:1.176061239, v:44266.64, st:'provizoriu', src:'In sept.2026 = 169,00 provizoriu (Buletin 09/2026); uz intern'},
-  {k:'sl6', n:'SL6 — execuție (provizoriu, uz intern)', baza:2113184.34, an:1.176061239, v:372049.85, st:'provizoriu', src:'Ultim indice publicat: sept.2026 = 169,00 provizoriu (oct. nepublicat); uz intern; venit SL6 neinclus în MR_VENIT (cut-off CD 31.10)'}
+  {k:'sl6', n:'SL6 — execuție (provizoriu, uz intern)', baza:2113184.34, an:1.176061239, v:372049.85, st:'provizoriu', src:'Ultim indice publicat: sept.2026 = 169,00 provizoriu (oct. nepublicat); uz intern; venit SL6 neinclus în MR_VENIT (cut-off CD 31.10)'},
+  {k:'sl7', n:'SL7 — execuție (provizoriu, uz intern)', baza:175368.31, an:1.176061239, v:30875.56, st:'provizoriu', src:'Ultim indice publicat: sept.2026 = 169,00 provizoriu; uz intern; venit SL7 neinclus în MR_VENIT (cut-off CD 31.10)'}
 ];
 var MR_BUG_EXEC = 3105185, MR_VAL_EXEC = 3657387; /* Power BI 15.11.2026: buget cost la producția realizată / venit CA */
-var _mrSt = {ofertare:true, cd:null, prov:{bau:true,ale:true,tri:true,ac:true}, idx:{sl2:true,sl3:true,sl4:true,sl5:true,sl6:false}};
+var _mrSt = {ofertare:true, cd:null, prov:{bau:true,ale:true,tri:true,ac:true}, idx:{sl2:true,sl3:true,sl4:true,sl5:true,sl6:false,sl7:false}};
 function renderMarjaReala(proj) {
   function brutB0(){ return MR_VENIT - MR_VENIT * (MR_BUG_EXEC / MR_VAL_EXEC); }
   document.querySelectorAll('.submenu-item').forEach(function(i){ i.classList.remove('active'); });
@@ -5414,7 +5444,7 @@ function renderPrevizi(proj) {
     row('= Venituri înregistrate', PREV.venitReal, '', true) +
     row('Costuri + manoperă înregistrate', PREV.costReal, 'facturi furnizori, bonuri de consum, pontaj, facturi de sosit') +
     row('= Venituri − costuri înregistrate', PREV.venitReal - PREV.costReal, 'nu se compară cu marja la final: venitul include recunoaștere pe lucrări în curs', true) +
-    row('Valoare lucrări SL1–SL6 (raport producție)', PREV.realizatSL, 'valoare decontată/de decontat la prețul din contract') +
+    row('Valoare lucrări SL1–SL7 (raport producție)', PREV.realizatSL, 'valoare decontată/de decontat la prețul din contract') +
     '</tbody></table></div></div>';
   // numerar lunar
   var remV = Math.max(0, c.venit - PREV.realizatSL), remC = Math.max(0, c.cost - PREV.costReal);
@@ -9975,6 +10005,251 @@ function renderSL6(proj) {
         '</table>' +
       '</div>' +
       '<div style="font-size:10px;color:var(--text-secondary);font-style:italic">Ajustarea se transmite beneficiarului doar când indicele e final: SL2 (iunie), SL3 (iulie) și SL4 (august) sunt DEFINITIVE și merg la plată. SL5 (44.266,64 lei) și SL6 (372.049,85 lei) sunt estimări de UZ INTERN pe indicele septembrie 2026 (169,00, provizoriu — Buletin 09/2026); indicele pentru octombrie 2026 nu e publicat. NU se transmit — se recalculează și se oficializează la publicarea/rectificarea indicilor. Baza SL6 = execuția C+M 2.113.184,34 lei (asistența tehnică de 12.500 lei nu se indexează).</div>' +
+    '</div>' +
+    '<div class="page-footer">PM Hub · EREN CONS SRL · 2026</div>';
+}
+
+function sl7Doc(ev){ if(ev){ev.preventDefault();} alert('Document generat local — folder „SL 7 / ver 06.12.2026”.\nLinkul Drive se completeaza dupa incarcare.'); return false; }
+
+function renderSL7(proj) {
+  document.querySelectorAll('.submenu-item').forEach(function(i){ i.classList.remove('active'); });
+  var item = document.getElementById('item-hangar-sl7');
+  if (item) item.classList.add('active');
+  closeMenu();
+  document.getElementById('menu-btn').style.display = 'none';
+  var btn = document.getElementById('back-btn');
+  btn.style.display = 'flex';
+  btn.onclick = function() { renderProjHome('hangar'); };
+
+  var dbtn = function(ic,lbl,bg,url){ var a = url ? ('href="'+url+'" target="_blank"') : ('href="#" onclick="return sl7Doc(event)"'); return '<a '+a+' style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:'+bg+';color:#fff;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none"><i class="ti '+ic+'"></i> '+lbl+'</a>'; };
+
+  document.getElementById('main').innerHTML =
+    '<div class="proj-header">' +
+      '<div class="proj-title">Situație de Lucrări Nr. 7 — Execuție</div>' +
+      '<div class="proj-meta">Contract A-997 / 01.08.2025 \xb7 Hangar Kogălniceanu \xb7 UM 02311 \xb7 15.12.2026</div>' +
+    '</div>' +
+    '<div class="module-badge" style="background:#E0F4F6;color:#117A8B">' +
+      '<i class="ti ti-file-analytics" style="font-size:13px"></i> SL7 — Execuție' +
+    '</div>' +
+
+    '<div class="nivel-card" style="margin-bottom:16px;border-left:4px solid #117A8B">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">' +
+        '<span style="font-size:10px;background:#E0F4F6;color:#117A8B;padding:2px 10px;border-radius:99px;font-weight:600">SL Nr. 7</span>' +
+        '<span style="font-size:10px;background:#D6EAF8;color:#1A5276;padding:2px 10px;border-radius:99px;font-weight:600">Execuție</span>' +
+        '<span style="font-size:10px;background:#EAF3DE;color:#1E6E2D;padding:2px 10px;border-radius:99px;font-weight:600">Contract A-997 / 01.08.2025</span>' +
+        '<span style="font-size:10px;background:#FCE4D6;color:#854F0B;padding:2px 10px;border-radius:99px;font-weight:600">Perioada 01.12-15.12.2026</span>' +
+        '<span style="font-size:10px;background:#E8DAEF;color:#6C3483;padding:2px 10px;border-radius:99px;font-weight:600">+ Asistență tehnică</span>' +
+      '</div>' +
+
+      '<div style="background:#FEF9E7;border:1px solid #F7DC6F;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#7D6608">' +
+        '<i class="ti ti-folder"></i> Documente generate local (folder „SL 7 / ver 06.12.2026”). SL generată în eDevize la 15.12.2026, 93 de pagini în total (SL 22 · foi de atașament 3 · anexe FA 62). Parapetul tip 2 (art. 23) este decontat cu 1 buc. Numărul adresei de înaintare se completează după înregistrare.' +
+      '</div>' +
+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">' +
+        dbtn('ti-mail-forward','1. Adresă înaintare SL7','#6C3483','https://drive.google.com/file/d/1mVAeIGw_gSyRFsdQzoWvo8ssD2YrK0US/view?usp=sharing') +
+        dbtn('ti-table','2. Centralizator SL7','#117A8B','https://drive.google.com/file/d/1bFRBwhIeNkX_xUTOTMp-A7-UxFiPTWbB/view?usp=sharing') +
+        dbtn('ti-file-type-pdf','3. Situație de lucrări SL7','#1A5276','https://drive.google.com/file/d/15TrtihlP331rHh-e3OCqnFxBlxVi8THA/view?usp=sharing') +
+        dbtn('ti-paperclip','4. Foi de atașament','#B9770E','https://drive.google.com/file/d/15I5ZpSBmdnkb2RcVZ_brJoxqdO9D0BKC/view?usp=sharing') +
+        dbtn('ti-blueprint','4.1 Anexe FA (planșe)','#A04000','https://drive.google.com/file/d/1SY4m9WGP7lT6Brm3uGSL3l_9wuGnywQc/view?usp=sharing') +
+        dbtn('ti-chart-bar','5. Grafic fizic și valoric (F6)','#1F4E79','https://drive.google.com/file/d/1T7OvM4DNdxEolngm0OiFzcPNb_HskRYC/view?usp=sharing') +
+        dbtn('ti-chart-line','6. Realizat vs planificat + Curba S','#8E44AD','https://drive.google.com/file/d/1CIUjyRBMcz-AQHCj2JgvsKD_Gup6Xvfz/view?usp=sharing') +
+        dbtn('ti-file-percent','7. Ajustare prețuri SL7 — PROVIZORIU (uz intern)','#B9770E','https://drive.google.com/file/d/1VK-CAHcCtcVOXGI5C6OHhhjEmbk-0qii/view?usp=sharing') +
+      '</div>' +
+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px">' +
+        '<div style="background:#E0F4F6;border-radius:8px;padding:12px;text-align:center">' +
+          '<div style="font-size:10px;color:#117A8B;font-weight:700;margin-bottom:4px">TOTAL FĂRĂ TVA</div>' +
+          '<div style="font-size:18px;font-weight:700;color:#117A8B">187.868</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei (execuție + asist.)</div>' +
+        '</div>' +
+        '<div style="background:#EAF3DE;border-radius:8px;padding:12px;text-align:center">' +
+          '<div style="font-size:10px;color:#1E6E2D;font-weight:700;margin-bottom:4px">TVA 21%</div>' +
+          '<div style="font-size:18px;font-weight:700;color:#1E6E2D">39.452</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei</div>' +
+        '</div>' +
+        '<div style="background:#D6EAF8;border-radius:8px;padding:12px;text-align:center">' +
+          '<div style="font-size:10px;color:#1A5276;font-weight:700;margin-bottom:4px">TOTAL CU TVA</div>' +
+          '<div style="font-size:18px;font-weight:700;color:#1A5276">227.321</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei</div>' +
+        '</div>' +
+        '<div style="background:#FCE4D6;border-radius:8px;padding:12px;text-align:center">' +
+          '<div style="font-size:10px;color:#854F0B;font-weight:700;margin-bottom:4px">DATA SL</div>' +
+          '<div style="font-size:16px;font-weight:700;color:#854F0B">15.12.2026</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">ver. 06.12.2026</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="nivel-card" style="margin-bottom:16px;border-left:4px solid #1A5276">' +
+      '<div class="nivel-title" style="color:#1A5276"><i class="ti ti-list-details"></i> Centralizator decont SL7 (pe Devizul General)</div>' +
+      '<div style="overflow-x:auto;margin-top:10px">' +
+        '<table style="width:100%;border-collapse:collapse;font-size:12px">' +
+          '<thead><tr style="background:#1A5276;color:#fff">' +
+            '<th style="padding:8px;text-align:left">Capitol</th>' +
+            '<th style="padding:8px;text-align:right">Valoare fără TVA (lei)</th>' +
+            '<th style="padding:8px;text-align:right">Din care C+M (lei)</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            '<tr style="background:#F9F9F9;border-bottom:1px solid #EEE">' +
+              '<td style="padding:8px">Cap. 4.1.3 — Structura Hangar</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:600">98.545,73</td>' +
+              '<td style="padding:8px;text-align:right">98.545,73</td>' +
+            '</tr>' +
+            '<tr style="background:#fff;border-bottom:1px solid #EEE">' +
+              '<td style="padding:8px">Cap. 4.1.4 — Arhitectura Hangar</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:600">46.790,39</td>' +
+              '<td style="padding:8px;text-align:right">46.790,39</td>' +
+            '</tr>' +
+            '<tr style="background:#EAF4FB;border-bottom:1px solid #EEE">' +
+              '<td style="padding:8px">Cap. 5.1.1 — Organizare de șantier (cheltuieli conexe)</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:600">30.032,19</td>' +
+              '<td style="padding:8px;text-align:right">30.032,19</td>' +
+            '</tr>' +
+            '<tr style="background:#F5EEF8;border-bottom:1px solid #EEE">' +
+              '<td style="padding:8px">Cap. 3.8 — Asistență tehnică (dirigenție + proiectant)</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:600">12.500,00</td>' +
+              '<td style="padding:8px;text-align:right;color:#999">—</td>' +
+            '</tr>' +
+          '</tbody>' +
+          '<tfoot>' +
+            '<tr style="background:#EBF5FB;border-top:2px solid #1A5276">' +
+              '<td style="padding:8px;font-weight:700">TOTAL fără TVA</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:700;font-size:13px;color:#1A5276">187.868,31</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:700">175.368,31</td>' +
+            '</tr>' +
+            '<tr style="background:#F9F9F9">' +
+              '<td style="padding:8px;color:#555">TVA 21%</td>' +
+              '<td style="padding:8px;text-align:right;color:#555">39.452,35</td>' +
+              '<td style="padding:8px;text-align:right;color:#555">36.827,35</td>' +
+            '</tr>' +
+            '<tr style="background:#1A5276;color:#fff;font-weight:700">' +
+              '<td style="padding:8px">TOTAL cu TVA</td>' +
+              '<td style="padding:8px;text-align:right;font-size:14px">227.320,66</td>' +
+              '<td style="padding:8px;text-align:right">212.195,66</td>' +
+            '</tr>' +
+          '</tfoot>' +
+        '</table>' +
+      '</div>' +
+      '<div style="font-size:10px;color:var(--text-secondary);margin-top:8px;font-style:italic">Asistența tehnică (Cap. 3.8): 12.500 lei/lună (dirigenție de șantier + proiectant), în afara C+M — în SL7 luată la aceeași valoare ca în SL5 (de confirmat).</div>' +
+    '</div>' +
+
+    '<div class="nivel-card" style="margin-bottom:16px;border-left:4px solid #2C3E50">' +
+      '<div class="nivel-title" style="color:#2C3E50"><i class="ti ti-chart-bar"></i> Stadiu decontare — SL1 + ... + SL7 (cumulat)</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0">' +
+        '<div style="background:#EAF3DE;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #1E6E2D">' +
+          '<div style="font-size:10px;color:#1E6E2D;font-weight:700;margin-bottom:4px">VALOARE CONTRACT</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#1E6E2D">19.305.182</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei fără TVA</div>' +
+        '</div>' +
+        '<div style="background:#F5EEF8;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #6C3483">' +
+          '<div style="font-size:10px;color:#6C3483;font-weight:700;margin-bottom:4px">DECONTAT SL1..SL6</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#6C3483">5.791.700</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei · anterior</div>' +
+        '</div>' +
+        '<div style="background:#E0F4F6;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #117A8B">' +
+          '<div style="font-size:10px;color:#117A8B;font-weight:700;margin-bottom:4px">DECONTAT SL7</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#117A8B">187.868</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei · Execuție + AT</div>' +
+        '</div>' +
+        '<div style="background:#D6EAF8;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #1A5276">' +
+          '<div style="font-size:10px;color:#1A5276;font-weight:700;margin-bottom:4px">CUMULAT SL1..SL7</div>' +
+          '<div style="font-size:16px;font-weight:700;color:#1A5276">5.979.568</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei fără TVA</div>' +
+        '</div>' +
+        '<div style="background:#FDEDEC;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #C0392B">' +
+          '<div style="font-size:10px;color:#C0392B;font-weight:700;margin-bottom:4px">REST DE DECONTAT</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#C0392B">13.325.614</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">lei fără TVA</div>' +
+        '</div>' +
+        '<div style="background:#2C3E50;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #566573">' +
+          '<div style="font-size:10px;color:#AAB7B8;font-weight:700;margin-bottom:4px">PROGRES GLOBAL</div>' +
+          '<div style="font-size:22px;font-weight:700;color:#fff">30,97%</div>' +
+          '<div style="font-size:10px;color:#AAB7B8">din valoare totală</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="margin-bottom:12px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);margin-bottom:4px">' +
+          '<span>Progres decontare cumulat</span><span>30,97%</span>' +
+        '</div>' +
+        '<div style="background:var(--grey-200);border-radius:4px;height:10px;position:relative">' +
+          '<div style="background:#6C3483;border-radius:4px 0 0 4px;height:10px;width:3.25%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#8E44AD;height:10px;width:3.35%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#B9770E;height:10px;width:3.62%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#0E6E6E;height:10px;width:7.40%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#117A8B;height:10px;width:1.37%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#1E8449;height:10px;width:11.01%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#D4AC0D;border-radius:0 4px 4px 0;height:10px;width:0.97%;display:inline-block;vertical-align:top"></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">' +
+          '<span style="font-size:10px;color:#6C3483">&#9632; SL1: 3,25%</span>' +
+          '<span style="font-size:10px;color:#8E44AD">&#9632; SL2: +3,35%</span>' +
+          '<span style="font-size:10px;color:#B9770E">&#9632; SL3: +3,62%</span>' +
+          '<span style="font-size:10px;color:#0E6E6E">&#9632; SL4: +7,40%</span>' +
+          '<span style="font-size:10px;color:#117A8B">&#9632; SL5: +1,37%</span>' +
+          '<span style="font-size:10px;color:#1E8449">&#9632; SL6: +11,01%</span>' +
+          '<span style="font-size:10px;color:#B7950B">&#9632; SL7: +0,97%</span>' +
+        '</div>' +
+      '</div>' +
+      '<div style="overflow-x:auto">' +
+        '<table style="width:100%;border-collapse:collapse;font-size:11px">' +
+          '<thead><tr style="background:#2C3E50;color:#fff">' +
+            '<th style="padding:7px 8px;text-align:left">SL</th>' +
+            '<th style="padding:7px 8px;text-align:left">Tip</th>' +
+            '<th style="padding:7px 8px;text-align:left">Capitol</th>' +
+            '<th style="padding:7px 8px;text-align:right">Fără TVA (lei)</th>' +
+            '<th style="padding:7px 8px;text-align:right">TVA (lei)</th>' +
+            '<th style="padding:7px 8px;text-align:right">Cu TVA (lei)</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            '<tr style="background:#F5EEF8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#6C3483">SL1</td><td style="padding:7px 8px">Proiectare</td><td style="padding:7px 8px;color:#555">Cap.3 — Proiectare &amp; AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">627.850,00</td><td style="padding:7px 8px;text-align:right">131.848,50</td><td style="padding:7px 8px;text-align:right;font-weight:600">759.698,50</td></tr>' +
+            '<tr style="background:#EDE7F6;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#6C3483">SL2</td><td style="padding:7px 8px">Execuție</td><td style="padding:7px 8px;color:#555">Cap.1 Demolări + Cap.5 OS</td><td style="padding:7px 8px;text-align:right;font-weight:600">647.202,90</td><td style="padding:7px 8px;text-align:right">135.912,61</td><td style="padding:7px 8px;text-align:right;font-weight:600">783.115,51</td></tr>' +
+            '<tr style="background:#FDF3E6;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#B9770E">SL3</td><td style="padding:7px 8px">Execuție</td><td style="padding:7px 8px;color:#555">Cap.4.1 + Cap.5 OS</td><td style="padding:7px 8px;text-align:right;font-weight:600">699.504,28</td><td style="padding:7px 8px;text-align:right">146.895,90</td><td style="padding:7px 8px;text-align:right;font-weight:600">846.400,18</td></tr>' +
+            '<tr style="background:#E0F2F1;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#0E6E6E">SL4</td><td style="padding:7px 8px">Execuție</td><td style="padding:7px 8px;color:#555">Cap.4.1 Amenajare + Structură + Cap.5 OS</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.427.530,55</td><td style="padding:7px 8px;text-align:right">299.781,42</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.727.311,97</td></tr>' +
+            '<tr style="background:#E0F4F6;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#117A8B">SL5</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Rețele el. + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">263.927,52</td><td style="padding:7px 8px;text-align:right">55.424,78</td><td style="padding:7px 8px;text-align:right;font-weight:600">319.352,30</td></tr>' +
+          '<tr style="background:#E9F7EF;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#1E8449">SL6</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Platformă + Structură + Arhitectură + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">2.125.684,34</td><td style="padding:7px 8px;text-align:right">446.393,71</td><td style="padding:7px 8px;text-align:right;font-weight:600">2.572.078,05</td></tr>' +
+            '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#B7950B">SL7</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Arhitectură + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">187.868,31</td><td style="padding:7px 8px;text-align:right">39.452,35</td><td style="padding:7px 8px;text-align:right;font-weight:600">227.320,66</td></tr>' +
+            '</tbody>' +
+          '<tfoot>' +
+            '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="3" style="padding:8px">TOTAL DECONTAT CUMULAT</td><td style="padding:8px;text-align:right;font-size:13px">5.979.567,90</td><td style="padding:8px;text-align:right">1.255.709,26</td><td style="padding:8px;text-align:right;font-size:13px">7.235.277,16</td></tr>' +
+            '<tr style="background:#FDEDEC"><td colspan="3" style="padding:7px 8px;font-weight:600;color:#C0392B">Rest de decontat</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">13.325.614,12</td><td style="padding:7px 8px;text-align:right;color:#C0392B">2.798.378,97</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">16.123.993,09</td></tr>' +
+          '</tfoot>' +
+        '</table>' +
+      '</div>' +
+
+      '<div style="font-size:11px;font-weight:700;color:#2C3E50;margin:18px 0 8px;text-transform:uppercase;letter-spacing:0.05em">' +
+        '<i class="ti ti-file-percent"></i> Ajustare de preț (indexare) — sub-clauza 48.5' +
+        '<span style="font-size:9px;background:#FEF9E7;color:#7D6608;padding:1px 8px;border-radius:99px;font-weight:700;margin-left:8px;letter-spacing:0.03em">SL5–SL7 PROVIZORIU · UZ INTERN</span>' +
+      '</div>' +
+      '<div style="font-size:10px;color:var(--text-secondary);margin-bottom:10px">' +
+        'SL2, SL3 și SL4 DEFINITIVE (indici finali iunie 165,30, iulie 166,80, resp. august 167,80 — Buletin 09/2026). SL5, SL6 și SL7: indicii aferenți (octombrie, noiembrie) nu sunt încă publicați — se aplică ultimul indice publicat (septembrie 2026 = 169,00, provizoriu, Buletin 09/2026). Valorile SL5–SL7 sunt estimări de UZ INTERN — NU se transmit beneficiarului.' +
+      '</div>' +
+      '<div style="overflow-x:auto;margin-bottom:6px">' +
+        '<table style="width:100%;border-collapse:collapse;font-size:11px">' +
+          '<thead><tr style="background:#C0392B;color:#fff">' +
+            '<th style="padding:7px 8px;text-align:left">SL</th>' +
+            '<th style="padding:7px 8px;text-align:left">Statut</th>' +
+            '<th style="padding:7px 8px;text-align:right">Valoare bază (lei)</th>' +
+            '<th style="padding:7px 8px;text-align:right">Coef. An</th>' +
+            '<th style="padding:7px 8px;text-align:right">Ajustare fără TVA</th>' +
+            '<th style="padding:7px 8px;text-align:right">TVA 21%</th>' +
+            '<th style="padding:7px 8px;text-align:right">Ajustare cu TVA</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            '<tr style="border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#6C3483">SL1</td><td style="padding:7px 8px;color:#888">nu se ajustează</td><td style="padding:7px 8px;text-align:right">627.850,00</td><td style="padding:7px 8px;text-align:right;color:var(--text-secondary)">—</td><td style="padding:7px 8px;text-align:right">0,00</td><td style="padding:7px 8px;text-align:right">0,00</td><td style="padding:7px 8px;text-align:right">0,00</td></tr>' +
+            '<tr style="background:#E7F6E8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#186A3B">SL2</td><td style="padding:7px 8px;font-weight:600;color:#186A3B">DEFINITIV (la plată)</td><td style="padding:7px 8px;text-align:right">638.203,00</td><td style="padding:7px 8px;text-align:right">1,150313</td><td style="padding:7px 8px;text-align:right;font-weight:600">95.930,30</td><td style="padding:7px 8px;text-align:right">20.145,36</td><td style="padding:7px 8px;text-align:right;font-weight:600">116.075,66</td></tr>' +
+            '<tr style="background:#E7F6E8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#186A3B">SL3</td><td style="padding:7px 8px;font-weight:600;color:#186A3B">DEFINITIV (la plată)</td><td style="padding:7px 8px;text-align:right">699.504,28</td><td style="padding:7px 8px;text-align:right">1,160752</td><td style="padding:7px 8px;text-align:right;font-weight:600">112.446,41</td><td style="padding:7px 8px;text-align:right">23.613,75</td><td style="padding:7px 8px;text-align:right;font-weight:600">136.060,15</td></tr>' +
+            '<tr style="background:#E7F6E8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#186A3B">SL4</td><td style="padding:7px 8px;font-weight:600;color:#186A3B">DEFINITIV (la plată)</td><td style="padding:7px 8px;text-align:right">1.427.530,55</td><td style="padding:7px 8px;text-align:right">1,167711</td><td style="padding:7px 8px;text-align:right;font-weight:600">239.411,87</td><td style="padding:7px 8px;text-align:right">50.276,49</td><td style="padding:7px 8px;text-align:right;font-weight:600">289.688,36</td></tr>' +
+            '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL5</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right">251.427,52</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">44.266,64</td><td style="padding:7px 8px;text-align:right;color:#7D6608">9.295,99</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">53.562,63</td></tr>' +
+          '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL6</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (ultim indice publicat, sept. 169,00)</td><td style="padding:7px 8px;text-align:right">2.113.184,34</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">372.049,85</td><td style="padding:7px 8px;text-align:right;color:#7D6608">78.130,47</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">450.180,32</td></tr>' +
+          '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL7</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (ultim indice publicat, sept. 169,00)</td><td style="padding:7px 8px;text-align:right">175.368,31</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">30.875,56</td><td style="padding:7px 8px;text-align:right;color:#7D6608">6.483,87</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">37.359,43</td></tr>' +
+          '</tbody>' +
+          '<tfoot>' +
+            '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="4" style="padding:8px">TOTAL AJUSTĂRI CUMULATE (SL2–SL4, transmisibile)</td><td style="padding:8px;text-align:right;font-size:13px">447.788,59</td><td style="padding:8px;text-align:right">94.035,60</td><td style="padding:8px;text-align:right;font-size:13px">541.824,17</td></tr>' +
+            '<tr style="background:#5B4A1A;color:#fff;font-weight:600"><td colspan="4" style="padding:7px 8px;font-size:10px">Cumulat INTERN incl. SL5–SL7 provizorii (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right;font-size:12px">894.980,64</td><td style="padding:7px 8px;text-align:right;font-size:10px">187.945,93</td><td style="padding:7px 8px;text-align:right;font-size:12px">1.082.926,57</td></tr>' +
+          '</tfoot>' +
+        '</table>' +
+      '</div>' +
+      '<div style="font-size:10px;color:var(--text-secondary);font-style:italic">Ajustarea se transmite beneficiarului doar când indicele e final: SL2 (iunie), SL3 (iulie) și SL4 (august) sunt DEFINITIVE și merg la plată. SL5 (44.266,64 lei), SL6 (372.049,85 lei) și SL7 (30.875,56 lei) sunt estimări de UZ INTERN pe indicele septembrie 2026 (169,00, provizoriu — Buletin 09/2026); indicii pentru octombrie și noiembrie 2026 nu sunt publicați. NU se transmit — se recalculează și se oficializează la publicarea/rectificarea indicilor. Baza SL7 = execuția C+M 175.368,31 lei (asistența tehnică de 12.500 lei nu se indexează).</div>' +
     '</div>' +
     '<div class="page-footer">PM Hub · EREN CONS SRL · 2026</div>';
 }

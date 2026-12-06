@@ -959,6 +959,18 @@ function _activateAcademiaItem(id) {
   btn.onclick = function() { renderProjHome('academia'); };
 }
 
+var _acsOff = {};
+function acsToggle(i, on) {
+  var el = document.getElementById('acs-scroll'), st = el ? el.scrollTop : 0, wy = window.scrollY;
+  if (on) delete _acsOff[i]; else _acsOff[i] = true;
+  renderContractSintezaAcademia();
+  var e2 = document.getElementById('acs-scroll'); if (e2) e2.scrollTop = st; window.scrollTo(0, wy);
+}
+function acsAll(on) {
+  _acsOff = {};
+  if (!on) { for (var i = 0; i < 200; i++) _acsOff[i] = true; }
+  renderContractSintezaAcademia();
+}
 function renderContractSintezaAcademia() {
   _activateAcademiaItem('item-academia-contractsinteza');
   document.getElementById('main').style.maxWidth = '1500px';
@@ -987,7 +999,7 @@ function renderContractSintezaAcademia() {
     '<div class="proj-meta">Academia Navală „Mircea cel Bătrân” · pavilion bloc alimentar, cazarma 1369 Constanța (UM 02192) · în pregătire, semnare contract 26.10.2026</div></div>';
   html += '<div class="module-badge" style="background:#D6EAF8;color:#1A5276"><i class="ti ti-file-dollar" style="font-size:13px"></i> Sinteză contract · valoare estimată · ofertă · defalcare</div>';
 
-  html += '<div style="background:#FFF8E1;border-left:3px solid #B7791F;border-radius:6px;padding:8px 12px;font-size:11.5px;color:#7A5B12;margin-bottom:14px"><b>În completare.</b> Momentan sunt cunoscute valoarea estimată a licitației și prețul ofertat. Bugetul intern, contractele de subantrepriză, marja și ajustarea de preț se adaugă pe măsură ce sunt disponibile (vezi secțiunea „De completat”).</div>';
+  html += '<div style="background:#FFF8E1;border-left:3px solid #B7791F;border-radius:6px;padding:8px 12px;font-size:11.5px;color:#7A5B12;margin-bottom:14px"><b>În completare.</b> Sunt cunoscute valoarea estimată a licitației, prețul ofertat și primul subcontract (demolare — General Util Cons, în semnare). Restul bugetului intern, celelalte subcontracte, marja și ajustarea de preț se adaugă pe măsură ce sunt disponibile (vezi secțiunea „De completat”).</div>';
 
   // KPI
   html += '<div class="kpi-grid" style="margin-bottom:14px">';
@@ -1044,13 +1056,48 @@ function renderContractSintezaAcademia() {
   });
   html += '</div></div></div>';
 
+  // Contracte de subantrepriză
+  var SUBS = [
+    {scope:'Demolare Pavilion B1 (bloc alimentar existent) + bazin de incendiu', furnizor:'General Util Cons', nr:'ctr 240 · 07.12.2026', buget:2297030.30, contract:915719.38, venit:3527377.95, stare:'În semnare',
+     nota:'Buget = deviz intern demolare (2.297.030,30 lei), referință. Contract: 171.197,70 EUR × 5,3489 (curs BNR 04.12.2026, provizoriu — final = curs BNR la data semnării). Termen: 11.01.2027 – 10.04.2027. Economia vine din concasare (buget 1.572.630 lei, inclusiv 757.835 lei taxe eliminare deșeuri, vs 59.507 lei la GU; presupunere: GU nu percepe taxa). La transport GU e peste buget (288.306 vs 114.758 lei). Venit beneficiar = 3.527.377,95 lei fără TVA (Cap.1.2.1 Ob.1 Demolare clădire existentă, oferta inițială — anexă la contract; DTAD transmis de ANMB are 4.056.378,97 și s-a cerut revenirea la valoarea din ofertă, observații DTAD 04.12.2026). Bazinul de incendiu nu are linie separată nici în buget, nici în F3 — de confirmat acoperirea. Anexa ERP: mapare pe cele 15 linii de buget (preț pe fiecare linie).'}
+  ];
+  var sInc = SUBS.filter(function(c,i){return !_acsOff[i];}), nExcl = SUBS.length - sInc.length;
+  var sTotB = sInc.reduce(function(a,c){return a+c.buget;},0), sTotC = sInc.reduce(function(a,c){return a+c.contract;},0), sDelta = sTotB - sTotC, sTotV = sInc.reduce(function(a,c){return a+c.venit;},0), sMarj = sTotV - sTotC;
+  html += '<div class="kpi-grid" style="margin-bottom:14px">';
+  html += '<div class="kpi"><div class="kpi-label">Total contractat (subcontracte)</div><div class="kpi-val" style="color:#185FA5">' + (sTotC/1e6).toFixed(2).replace('.', ',') + ' mil</div><div class="kpi-sub">lei fără TVA · ' + sInc.length + ' contracte · ' + (sTotB ? pc(sTotC, sTotB) : '0,0') + '% din buget</div></div>';
+  html += '<div class="kpi"><div class="kpi-label">Buget alocat (scope contractat)</div><div class="kpi-val" style="color:#6B7280">' + (sTotB/1e6).toFixed(2).replace('.', ',') + ' mil</div><div class="kpi-sub">lei · deviz intern demolare</div></div>';
+  html += '<div class="kpi" style="background:#EAF3DE;border-color:#C0DD97"><div class="kpi-label">Saving vs buget</div><div class="kpi-val" style="color:#3B6D11">+' + (sDelta/1e6).toFixed(2).replace('.', ',') + ' mil</div><div class="kpi-sub">+' + fmt(sDelta) + ' lei · +' + (sTotB ? pc(sDelta, sTotB) : '0,0') + '% față de buget</div></div>';
+  html += '<div class="kpi" style="background:#EAF3DE;border-color:#C0DD97"><div class="kpi-label">Marjă vs venit beneficiar</div><div class="kpi-val" style="color:#3B6D11">+' + (sMarj/1e6).toFixed(2).replace('.', ',') + ' mil</div><div class="kpi-sub">+' + fmt(sMarj) + ' lei · +' + (sTotV ? pc(sMarj, sTotV) : '0,0') + '% · venit ' + fmt(sTotV) + ' lei (oferta inițială) → cost ' + fmt(sTotC) + '</div></div>';
+  html += '<div class="kpi" style="background:#E8F0FE;border-color:#B6CDF2"><div class="kpi-label">Grad de contractare (din contractul cu beneficiarul)</div><div class="kpi-val" style="color:#1F3864">' + pc(sTotV, OFERTA) + '%</div><div class="kpi-sub">venit acoperit ' + fmt(sTotV) + ' lei din ' + fmt(OFERTA) + ' lei · ' + pc(sTotV, EXECUTIE) + '% din execuție (' + fmt(EXECUTIE) + ' lei) · cost contractat ' + fmt(sTotC) + ' lei</div><div style="height:8px;background:#EEF0F3;border-radius:4px;overflow:hidden;margin-top:6px"><div style="height:100%;width:' + Math.max(sTotV / OFERTA * 100, 1.5) + '%;background:#1F3864"></div></div></div>';
+  html += '</div>';
+  html += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:11px;color:#5A6472"><b>Joacă-te cu bifele:</b> debifat = contractul iese din total, saving și marjă. <button onclick="acsAll(true)" style="padding:3px 10px;border:1px solid #CBD2DA;border-radius:99px;background:#fff;cursor:pointer;font-size:11px">Bifează toate</button><button onclick="acsAll(false)" style="padding:3px 10px;border:1px solid #CBD2DA;border-radius:99px;background:#fff;cursor:pointer;font-size:11px">Debifează toate</button>' + (nExcl ? '<span style="color:#B7791F;font-weight:700">' + nExcl + ' excluse din calcul</span>' : '') + '</div>';
+  html += '<div class="proj-card" style="margin-bottom:14px"><div class="proj-card-header" style="background:#1F3864"><span style="font-size:13px;font-weight:600;color:#fff"><i class="ti ti-file-check"></i> Contracte de subantrepriză</span></div><div id="acs-scroll" style="overflow:auto;max-height:min(65vh,640px)"><table style="width:100%;border-collapse:collapse;font-size:11px;min-width:900px"><thead><tr>';
+  ['Scope (bifă = inclus în calcul)','Furnizor','Buget alocat','Valoare contract','Saving vs buget','Venit beneficiar','Marjă vs venit'].forEach(function(h,i){
+    html += '<th style="position:sticky;top:0;z-index:1;background:#F2F4F7;text-align:' + (i>=2?'right':'left') + ';padding:8px 10px;white-space:nowrap">' + h + '</th>';
+  });
+  html += '</tr></thead><tbody>';
+  SUBS.forEach(function(c, ci){
+    var off = !!_acsOff[ci];
+    var d = c.buget - c.contract, dcol = d>=0 ? '#3B6D11' : '#9B59B6';
+    var badge = c.stare==='Semnat' ? '#3B6D11' : '#C77C0A';
+    html += '<tr style="border-bottom:1px solid #E8E8E8' + (off ? ';opacity:.4;background:#F5F5F5' : '') + '"><td style="padding:8px 10px"><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" ' + (off ? '' : 'checked') + ' onchange="acsToggle(' + ci + ',this.checked)" style="margin-top:3px"><span><b>' + c.scope + '</b><span style="background:' + badge + ';color:#fff;padding:1px 7px;border-radius:9px;font-size:9px;font-weight:700;white-space:nowrap;margin-left:6px">' + c.stare + '</span><div style="font-size:10px;color:#9AA3B0;margin-top:2px">' + c.nr + '</div></span></label><details style="margin-top:2px"><summary style="font-size:10px;color:#8A94A3;cursor:pointer">detalii</summary><div style="font-size:10px;color:#5A6472;margin-top:3px;line-height:1.5;max-width:520px;white-space:normal">' + c.nota + '</div></details></td>' +
+      '<td style="padding:8px 10px;white-space:nowrap">' + c.furnizor + '</td>' +
+      '<td style="padding:8px 10px;text-align:right;white-space:nowrap">' + fmt(c.buget) + '</td>' +
+      '<td style="padding:8px 10px;text-align:right;white-space:nowrap;font-weight:600">' + fmt(c.contract) + '</td>' +
+      '<td style="padding:8px 10px;text-align:right;white-space:nowrap;color:' + dcol + ';font-weight:700">' + (d>=0?'+':'−') + fmt(Math.abs(d)) + '<div style="font-size:9px;font-weight:500">' + (d>=0?'+':'−') + pc(Math.abs(d), c.buget) + '%</div></td>' +
+      '<td style="padding:8px 10px;text-align:right;white-space:nowrap">' + fmt(c.venit) + '</td>' +
+      '<td style="padding:8px 10px;text-align:right;white-space:nowrap;color:#3B6D11;font-weight:700">+' + fmt(c.venit - c.contract) + '<div style="font-size:9px;font-weight:500">+' + pc(c.venit - c.contract, c.venit) + '%</div></td></tr>';
+  });
+  html += '</tbody><tfoot><tr style="background:#F2F4F7;font-weight:700;border-top:2px solid #1F3864"><td style="padding:8px 10px" colspan="2">TOTAL contractat</td><td style="padding:8px 10px;text-align:right">' + fmt(sTotB) + '</td><td style="padding:8px 10px;text-align:right">' + fmt(sTotC) + '</td><td style="padding:8px 10px;text-align:right;color:#3B6D11">+' + fmt(sDelta) + '<div style="font-size:9px">+' + (sTotB ? pc(sDelta, sTotB) : '0,0') + '%</div></td><td style="padding:8px 10px;text-align:right">' + fmt(sTotV) + '</td><td style="padding:8px 10px;text-align:right;color:#3B6D11">+' + fmt(sMarj) + '<div style="font-size:9px">+' + (sTotV ? pc(sMarj, sTotV) : '0,0') + '%</div></td></tr></tfoot></table></div>';
+  html += '<div style="font-size:10px;color:#8A94A3;padding:8px 12px;line-height:1.5"><b>Saving vs buget</b> = buget alocat − valoare contract (lei fără TVA, pe scope-ul contractat). <b>Marjă vs venit</b> = venit beneficiar (valoarea din oferta inițială) − valoare contract, fără indexare. Contractul e exprimat în EUR; contravaloarea în lei se recalculează la cursul BNR din data semnării.</div></div>';
+
   // De completat
   html += '<div class="proj-card" style="margin-bottom:14px">';
   html += '<div class="proj-card-header" style="background:#6B7280"><span style="font-size:13px;font-weight:600;color:#fff"><i class="ti ti-hourglass-empty"></i> De completat</span></div>';
   html += '<div class="proj-card-body" style="gap:6px;font-size:12px">';
   [
     'Buget intern (deviz general) și bani reali pentru lucrări — după întocmirea bugetului',
-    'Contracte de subantrepriză semnate (scope, furnizor, valoare, saving față de buget)',
+    'Celelalte contracte de subantrepriză (scope, furnizor, valoare, saving față de buget) — GU demolare e deja introdus; actualizare stare la semnare și curs BNR final',
     'Venit din contractul cu Autoritatea (pe obiecte) și marja față de venit',
     'Ajustarea de preț (indici INS) — după Data de Referință și prima situație de lucrări',
     'Valoarea contractului după eventuale acte adiționale'

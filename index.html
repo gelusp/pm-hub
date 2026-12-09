@@ -469,7 +469,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
         </div>
         <div class="submenu" id="sub-academia-dtad" style="margin-left:14px;border-left:2px solid var(--grey-200)">
           <div class="submenu-item" id="item-academia-dtadliste" onclick="renderAcademiaDtadListe()">
-            <i class="ti ti-file-spreadsheet" style="color:#1A5276"></i> Liste BTA 26.11.2026 – finale
+            <i class="ti ti-file-spreadsheet" style="color:#1A5276"></i> Liste BTA 09.12.2026 – revizuite
           </div>
         </div>
         <div class="submenu-item" id="item-academia-docbenef" onclick="goModule('academia','docbenef')">
@@ -2254,20 +2254,20 @@ function renderAcademiaDemolari() {
   document.getElementById('main').innerHTML = html;
 }
 
-// ── DTAD · Liste BTA 26.11.2026 – finale (predate către AC, faza DTAD) ──
+// ── DTAD · Liste BTA 09.12.2026 – revizuite (faza DTAD) ──
 // Linkurile se completează aici (Drive/SharePoint); până atunci butoanele apar inactive.
-var DTAD_LISTE_LINKS = { dg:'https://drive.google.com/file/d/1UXcnn-ptxjC1wxIHWgI3pwS8Qv0WXfKn/view?usp=sharing', f1:'https://drive.google.com/file/d/1R8sq_Rwy_I96NVed--F7AVvt0W_JTSSe/view?usp=sharing', f2:'https://drive.google.com/file/d/1EI8mChnkcZ7G0_HfroHGAyK7Uy2ajmK1/view?usp=sharing', f3val:'https://drive.google.com/file/d/1g2MjgegOoQYxmZDGGgVQORCOa3SNf-QI/view?usp=sharing', f3fara:'https://drive.google.com/file/d/1-0XlSI3tk7A4KdqSfGK2xuQSLdiEk6Ce/view?usp=sharing' };
+var DTAD_LISTE_LINKS = { dg:'', f1:'', f2:'', f3:'' };
 
 function renderAcademiaDtadListe() {
   _activateAcademiaItem('item-academia-dtadliste');
   var fmt = function(n){ return n.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' lei'; };
   var pct = function(a,b){ return (a/b*100).toLocaleString('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%'; };
-  var dem=4056378.97, os=1056640.51, tot=5113019.49, tva=1073734.09, totTva=6186753.58;
+  var dem=3527377.95, proi=65673.93, os=1056640.51, tot=4649692.39, tva=976435.41, totTva=5626127.80;
   var osLuc=797846.58, osConexe=258793.93;
-  var totV24=5294945.55;               // total din listele 24.11.2026 (înlocuite)
-  var dgVechi=3527377.95;              // DG din DTAD-ul primit de la proiectant (doar demolare)
-  var poz06=2449696.93;                // F3 demolare, poz. 06 colectare/sortare/concasare deșeuri
-  var dif=dem-dgVechi;
+  var asist=43782.62, dgTot=4693475.01, dgTotTva=5679104.77;   // DG: + asistență tehnică (cap. 3.8)
+  var totV26=5113019.49, demV26=4056378.97;                    // listele finale 26.11.2026 (înlocuite)
+  var poz06=2130226.73;                // F3 demolare, poz. 06 colectare/concasare/manipulare deșeuri
+  var dif=dem-demV26;
 
   var kpi=function(lab,val,sub,col){
     return '<div style="flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:#fff">'+
@@ -2289,34 +2289,36 @@ function renderAcademiaDtadListe() {
   };
 
   var html =
-    '<div class="proj-header"><div class="proj-title">DTAD — Liste BTA 26.11.2026 (finale, predate către AC)</div>'+
+    '<div class="proj-header"><div class="proj-title">DTAD — Liste BTA 09.12.2026 (revizuite)</div>'+
     '<div class="proj-meta">Academia Navală · devize eDevize faza DTAD (Eren Cons / BEMEL AG) · valori fără TVA, TVA 21%</div></div>';
   html += '<div class="nivel-card" style="padding:18px 20px">';
   html += '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px">'+
-    kpi('Total DTAD (F1)',fmt(tot),'cu TVA: '+fmt(totTva),'#1A5276')+
+    kpi('Total DTAD (F1)',fmt(tot),'cu TVA: '+fmt(totTva)+' · C+M '+fmt(4325224.53),'#1A5276')+
     kpi('Demolare clădire existentă',fmt(dem),pct(dem,tot)+' din total')+
+    kpi('Proiectare (cap. 3.5)',fmt(proi),pct(proi,tot)+' din total')+
     kpi('Organizare de șantier',fmt(os),pct(os,tot)+' din total')+
   '</div>';
   html += '<div style="display:flex;height:16px;border-radius:4px;overflow:hidden;background:#F0F0F0;margin-bottom:6px">'+
     '<div style="width:'+(dem/tot*100)+'%;background:#1A5276" title="Demolare"></div>'+
+    '<div style="width:'+(proi/tot*100)+'%;background:#85C1E9" title="Proiectare"></div>'+
     '<div style="width:'+(os/tot*100)+'%;background:#5499C7" title="Organizare de șantier"></div></div>'+
     '<div style="display:flex;gap:16px;font-size:11px;color:var(--text-secondary);margin-bottom:18px">'+
     '<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1A5276;margin-right:4px"></span>Demolare</span>'+
+    '<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#85C1E9;margin-right:4px"></span>Proiectare</span>'+
     '<span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#5499C7;margin-right:4px"></span>Organizare de șantier</span></div>';
 
   html += '<div style="font-size:12px;font-weight:700;color:#1A5276;margin:4px 0 2px">Documente (în ordine: DG → F1 → F2 → F3)</div>';
-  html += row('DG','#1A5276','Deviz general — faza DTAD',fmt(tot)+' · cap. 1 demolare '+fmt(dem)+' + cap. 5 OS '+fmt(os),'dg');
-  html += row('F1','#2E6DA4','Centralizator pe obiectiv',fmt(tot)+' · cu TVA '+fmt(totTva),'f1');
+  html += row('DG','#1A5276','Deviz general — faza DTAD','Total DG '+fmt(dgTot)+' (cu TVA '+fmt(dgTotTva)+') · cap. 1 demolare '+fmt(dem)+' · cap. 3 '+fmt(109456.55)+' · cap. 5 OS '+fmt(os),'dg');
+  html += row('F1','#2E6DA4','Centralizator pe obiectiv',fmt(tot)+' · cu TVA '+fmt(totTva)+' · C+M '+fmt(4325224.53),'f1');
   html += row('F2','#5499C7','Centralizator pe obiect — Demolare ('+fmt(dem)+') și OS ('+fmt(os)+')','OS: lucrări '+fmt(osLuc)+' + cheltuieli conexe '+fmt(osConexe),'f2');
-  html += row('F3','#1F6B3A','Liste cantități — cu valori','Demolare (8 poziții) + OS · prețuri unitare și totaluri','f3val');
-  html += row('F3','#1F6B3A','Liste cantități — fără valori','Aceleași liste, doar cu cantități (fără prețuri)','f3fara');
+  html += row('F3','#1F6B3A','Liste cantități (10 pagini)','Demolare '+fmt(dem)+' (8 poziții) · OS lucrări '+fmt(osLuc)+' · OS cheltuieli conexe '+fmt(osConexe),'f3');
 
   html += '<div style="font-size:12px;line-height:1.6;color:var(--text);border-top:1px solid var(--border);margin-top:16px;padding-top:12px">'+
     '<b>De reținut:</b><ul style="margin:6px 0 0;padding-left:18px">'+
-    '<li>Față de listele din 24.11: total <b>−'+fmt(totV24-tot)+'</b> (scăderea vine din OS: '+fmt(1238723.84)+' → '+fmt(os)+'); demolarea rămâne practic neschimbată ('+fmt(dem)+').</li>'+
-    '<li>Față de DG-ul din DTAD-ul inițial, demolarea a crescut cu <b>+'+fmt(dif)+' ('+pct(dif,dgVechi)+')</b>.</li>'+
-    '<li>Poziția 06 (colectare, concasare, manipulare deșeuri, 4.450 mc × 550,49 lei) = '+fmt(poz06)+', adică <b>'+pct(poz06,dem)+' din demolare</b>.</li>'+
-    '<li>Încărcarea (poz. 07) și transportul (poz. 08) sunt calculate pe 9.800 t.</li>'+
+    '<li>Față de listele finale din 26.11: total F1 <b>−'+fmt(totV26-tot)+'</b>. Demolarea scade de la '+fmt(demV26)+' la '+fmt(dem)+' (<b>−'+fmt(-dif)+', '+pct(-dif,demV26)+'</b>) și revine la valoarea din DG-ul inițial; OS rămâne neschimbat.</li>'+
+    '<li>Toate prețurile unitare din F3 demolare scad cu ~13% (ex. poz. 06: 550,49 → 478,70 lei/mc); cantitățile rămân aceleași (poz. 06 = 4.450 mc, poz. 07/08 = 9.800 t).</li>'+
+    '<li>Poziția 06 (colectare, concasare, manipulare deșeuri) = '+fmt(poz06)+', adică <b>'+pct(poz06,dem)+' din demolare</b>.</li>'+
+    '<li>Apare în F1 linia „Proiectare” ('+fmt(proi)+'); în DG, cap. 3 include și asistența tehnică ('+fmt(asist)+'), de aceea totalul DG ('+fmt(dgTot)+') diferă de F1 cu această sumă.</li>'+
     '<li>Bazinul de apă nu apare în aceste liste; în bugetul intern de demolări e cuprins separat, ≈108.200 lei.</li>'+
     '</ul></div>';
   html += '</div>';

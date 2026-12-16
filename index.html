@@ -5194,7 +5194,7 @@ var PREV = {
   facturat: 1346707,          // facturi client emise (QV): ERN0182 647.203 + ERN0219 699.504
   deIntocmit: 683611,         // facturi de întocmit (FDI) către client
   noteContabile: 2960332,     // note contabile diverse (venit recunoscut, lucrări în curs)
-  realizatSL: 5840944,        // valoare lucrări SL1–SL7 (incl. SL7 decembrie 2026; SL6 revizuit 11.12.2026 fără platformă), fără TVA
+  realizatSL: 5795384,        // valoare lucrări SL1–SL7 (incl. SL7 decembrie 2026; SL6 revizuit 16.12.2026 fără platformă și fără art. 32/33/37), fără TVA
   contractBase: 19305182.02,  // contract după AA2
   buget: 17075952,            // Deviz General intern (cost țintă)
   indexareReal: 447788.59,    // ajustări SL2+SL3+SL4 DEFINITIVE (48.5): 95.930,30 + 112.446,41 + 239.411,87
@@ -5250,7 +5250,7 @@ var MR_IDX = [
   {k:'sl3', n:'SL3 — execuție (DEFINITIV)', baza:699504.28, an:1.160751566, v:112446.41, st:'definitiv', src:'In iul.2026 = 166,80 final (rectificat), Buletin 08/2026'},
   {k:'sl4', n:'SL4 — execuție (DEFINITIV)', baza:1427530.55, an:1.167710508, v:239411.87, st:'definitiv', src:'In aug.2026 = 167,80 final (rectificat), Buletin 09/2026'},
   {k:'sl5', n:'SL5 — execuție (provizoriu, uz intern)', baza:251427.52, an:1.176061239, v:44266.64, st:'provizoriu', src:'In sept.2026 = 169,00 provizoriu (Buletin 09/2026); uz intern'},
-  {k:'sl6', n:'SL6 — execuție (provizoriu, uz intern)', baza:1914861.52, an:1.176061239, v:337132.89, st:'provizoriu', src:'Ultim indice publicat: sept.2026 = 169,00 provizoriu (oct. nepublicat); uz intern; venit SL6 neinclus în MR_VENIT (cut-off CD 31.10)'},
+  {k:'sl6', n:'SL6 — execuție (provizoriu, uz intern)', baza:1869300.97, an:1.176061239, v:329111.44, st:'provizoriu', src:'Ultim indice publicat: sept.2026 = 169,00 provizoriu (oct. nepublicat); uz intern; venit SL6 neinclus în MR_VENIT (cut-off CD 31.10)'},
   {k:'sl7', n:'SL7 — execuție (provizoriu, uz intern)', baza:235067.36, an:1.176061239, v:41386.25, st:'provizoriu', src:'Ultim indice publicat: sept.2026 = 169,00 provizoriu; uz intern; venit SL7 neinclus în MR_VENIT (cut-off CD 31.10)'}
 ];
 var MR_BUG_EXEC = 3105185, MR_VAL_EXEC = 3657387; /* Power BI 15.11.2026: buget cost la producția realizată / venit CA */
@@ -9883,7 +9883,7 @@ function renderSL6(proj) {
       '</div>' +
 
       '<div style="background:#FEF9E7;border:1px solid #F7DC6F;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#7D6608">' +
-        '<i class="ti ti-folder"></i> Documente generate local (folder „SL 6 / ver 11.12.2026”). Revizie 11.12.2026: devizul Amenajare platformă exterioară (Cap. 4.1.2, 198.322,82 lei) a fost scos din SL6, împreună cu foaia de atașament și anexele aferente — rămâne nedecontat. SL generată în eDevize, 159 de pagini în total (SL 25 · foi de atașament 4 · anexe FA 124). Articolele 3, 4, 5 (umplutură pământ/balast) din Structura Hangar nu sunt decontate în SL6 — se reiau în SL7. Adresa de înaintare: nr. 14045 / 25.11.2026 (număr înregistrat la prima variantă; de confirmat după revizie).' +
+        '<i class="ti ti-folder"></i> Documente generate local (folder „SL 6 / ver 16.12.2026”). Revizie 16.12.2026 (conform discuției cu beneficiarul): din Structura Hangar au fost scoase art. 32 (beton armat pereți/placă anexe, 13.918,93 lei), art. 33 (transport beton, 1.098,22 lei) și art. 37 (cofraje grinzi/centuri, 25.237,99 lei) — total −45.560,55 lei — cu fișele de articol aferente din anexa „Pereți beton anexă”; rămân nedecontate. Revizia 11.12.2026 (devizul Amenajare platformă exterioară, 198.322,82 lei, scos din SL6) se păstrează. SL generată în eDevize, 155 de pagini în total (SL 25 · foi de atașament 4 · anexe FA 120). Articolele 3, 4, 5 (umplutură pământ/balast) din Structura Hangar nu sunt decontate în SL6 — se reiau în SL7. Adresa de înaintare: nr. 14045 / 25.11.2026 (număr înregistrat la prima variantă; de confirmat după revizie).' +
       '</div>' +
 
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">' +
@@ -9900,23 +9900,23 @@ function renderSL6(proj) {
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px">' +
         '<div style="background:#E0F4F6;border-radius:8px;padding:12px;text-align:center">' +
           '<div style="font-size:10px;color:#117A8B;font-weight:700;margin-bottom:4px">TOTAL FĂRĂ TVA</div>' +
-          '<div style="font-size:18px;font-weight:700;color:#117A8B">1.927.362</div>' +
+          '<div style="font-size:18px;font-weight:700;color:#117A8B">1.881.801</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei (execuție + asist.)</div>' +
         '</div>' +
         '<div style="background:#EAF3DE;border-radius:8px;padding:12px;text-align:center">' +
           '<div style="font-size:10px;color:#1E6E2D;font-weight:700;margin-bottom:4px">TVA 21%</div>' +
-          '<div style="font-size:18px;font-weight:700;color:#1E6E2D">446.394</div>' +
+          '<div style="font-size:18px;font-weight:700;color:#1E6E2D">395.178</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei</div>' +
         '</div>' +
         '<div style="background:#D6EAF8;border-radius:8px;padding:12px;text-align:center">' +
           '<div style="font-size:10px;color:#1A5276;font-weight:700;margin-bottom:4px">TOTAL CU TVA</div>' +
-          '<div style="font-size:18px;font-weight:700;color:#1A5276">2.572.078</div>' +
+          '<div style="font-size:18px;font-weight:700;color:#1A5276">2.276.979</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei</div>' +
         '</div>' +
         '<div style="background:#FCE4D6;border-radius:8px;padding:12px;text-align:center">' +
           '<div style="font-size:10px;color:#854F0B;font-weight:700;margin-bottom:4px">DATA SL</div>' +
           '<div style="font-size:16px;font-weight:700;color:#854F0B">25.11.2026</div>' +
-          '<div style="font-size:10px;color:var(--text-secondary)">ver. 11.12.2026</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">ver. 16.12.2026</div>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -9955,18 +9955,18 @@ function renderSL6(proj) {
           '<tfoot>' +
             '<tr style="background:#EBF5FB;border-top:2px solid #1A5276">' +
               '<td style="padding:8px;font-weight:700">TOTAL fără TVA</td>' +
-              '<td style="padding:8px;text-align:right;font-weight:700;font-size:13px;color:#1A5276">1.927.361,52</td>' +
-              '<td style="padding:8px;text-align:right;font-weight:700">1.914.861,52</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:700;font-size:13px;color:#1A5276">1.881.800,97</td>' +
+              '<td style="padding:8px;text-align:right;font-weight:700">1.869.300,97</td>' +
             '</tr>' +
             '<tr style="background:#F9F9F9">' +
               '<td style="padding:8px;color:#555">TVA 21%</td>' +
-              '<td style="padding:8px;text-align:right;color:#555">404.745,92</td>' +
-              '<td style="padding:8px;text-align:right;color:#555">402.120,92</td>' +
+              '<td style="padding:8px;text-align:right;color:#555">395.178,20</td>' +
+              '<td style="padding:8px;text-align:right;color:#555">392.553,20</td>' +
             '</tr>' +
             '<tr style="background:#1A5276;color:#fff;font-weight:700">' +
               '<td style="padding:8px">TOTAL cu TVA</td>' +
-              '<td style="padding:8px;text-align:right;font-size:14px">2.332.107,44</td>' +
-              '<td style="padding:8px;text-align:right">2.316.982,44</td>' +
+              '<td style="padding:8px;text-align:right;font-size:14px">2.276.979,17</td>' +
+              '<td style="padding:8px;text-align:right">2.261.854,17</td>' +
             '</tr>' +
           '</tfoot>' +
         '</table>' +
@@ -9989,28 +9989,28 @@ function renderSL6(proj) {
         '</div>' +
         '<div style="background:#E0F4F6;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #117A8B">' +
           '<div style="font-size:10px;color:#117A8B;font-weight:700;margin-bottom:4px">DECONTAT SL6</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#117A8B">1.927.362</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#117A8B">1.881.801</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei · Execuție + AT</div>' +
         '</div>' +
         '<div style="background:#D6EAF8;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #1A5276">' +
           '<div style="font-size:10px;color:#1A5276;font-weight:700;margin-bottom:4px">CUMULAT SL1..SL6</div>' +
-          '<div style="font-size:16px;font-weight:700;color:#1A5276">5.593.377</div>' +
+          '<div style="font-size:16px;font-weight:700;color:#1A5276">5.547.816</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei fără TVA</div>' +
         '</div>' +
         '<div style="background:#FDEDEC;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #C0392B">' +
           '<div style="font-size:10px;color:#C0392B;font-weight:700;margin-bottom:4px">REST DE DECONTAT</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#C0392B">13.711.805</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#C0392B">13.757.366</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei fără TVA</div>' +
         '</div>' +
         '<div style="background:#2C3E50;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #566573">' +
           '<div style="font-size:10px;color:#AAB7B8;font-weight:700;margin-bottom:4px">PROGRES GLOBAL</div>' +
-          '<div style="font-size:22px;font-weight:700;color:#fff">28,97%</div>' +
+          '<div style="font-size:22px;font-weight:700;color:#fff">28,74%</div>' +
           '<div style="font-size:10px;color:#AAB7B8">din valoare totală</div>' +
         '</div>' +
       '</div>' +
       '<div style="margin-bottom:12px">' +
         '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);margin-bottom:4px">' +
-          '<span>Progres decontare cumulat</span><span>28,97%</span>' +
+          '<span>Progres decontare cumulat</span><span>28,74%</span>' +
         '</div>' +
         '<div style="background:var(--grey-200);border-radius:4px;height:10px;position:relative">' +
           '<div style="background:#6C3483;border-radius:4px 0 0 4px;height:10px;width:3.25%;display:inline-block;vertical-align:top"></div>' +
@@ -10018,7 +10018,7 @@ function renderSL6(proj) {
           '<div style="background:#B9770E;height:10px;width:3.62%;display:inline-block;vertical-align:top"></div>' +
           '<div style="background:#0E6E6E;height:10px;width:7.40%;display:inline-block;vertical-align:top"></div>' +
           '<div style="background:#117A8B;height:10px;width:1.37%;display:inline-block;vertical-align:top"></div>' +
-          '<div style="background:#1E8449;border-radius:0 4px 4px 0;height:10px;width:9.98%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#1E8449;border-radius:0 4px 4px 0;height:10px;width:9.75%;display:inline-block;vertical-align:top"></div>' +
         '</div>' +
         '<div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">' +
           '<span style="font-size:10px;color:#6C3483">&#9632; SL1: 3,25%</span>' +
@@ -10026,7 +10026,7 @@ function renderSL6(proj) {
           '<span style="font-size:10px;color:#B9770E">&#9632; SL3: +3,62%</span>' +
           '<span style="font-size:10px;color:#0E6E6E">&#9632; SL4: +7,40%</span>' +
           '<span style="font-size:10px;color:#117A8B">&#9632; SL5: +1,37%</span>' +
-          '<span style="font-size:10px;color:#1E8449">&#9632; SL6: +9,98%</span>' +
+          '<span style="font-size:10px;color:#1E8449">&#9632; SL6: +9,75%</span>' +
         '</div>' +
       '</div>' +
       '<div style="overflow-x:auto">' +
@@ -10045,11 +10045,11 @@ function renderSL6(proj) {
             '<tr style="background:#FDF3E6;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#B9770E">SL3</td><td style="padding:7px 8px">Execuție</td><td style="padding:7px 8px;color:#555">Cap.4.1 + Cap.5 OS</td><td style="padding:7px 8px;text-align:right;font-weight:600">699.504,28</td><td style="padding:7px 8px;text-align:right">146.895,90</td><td style="padding:7px 8px;text-align:right;font-weight:600">846.400,18</td></tr>' +
             '<tr style="background:#E0F2F1;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#0E6E6E">SL4</td><td style="padding:7px 8px">Execuție</td><td style="padding:7px 8px;color:#555">Cap.4.1 Amenajare + Structură + Cap.5 OS</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.427.530,55</td><td style="padding:7px 8px;text-align:right">299.781,42</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.727.311,97</td></tr>' +
             '<tr style="background:#E0F4F6;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#117A8B">SL5</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Rețele el. + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">263.927,52</td><td style="padding:7px 8px;text-align:right">55.424,78</td><td style="padding:7px 8px;text-align:right;font-weight:600">319.352,30</td></tr>' +
-          '<tr style="background:#E9F7EF;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#1E8449">SL6</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Arhitectură + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.927.361,52</td><td style="padding:7px 8px;text-align:right">404.745,92</td><td style="padding:7px 8px;text-align:right;font-weight:600">2.332.107,44</td></tr>' +
+          '<tr style="background:#E9F7EF;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#1E8449">SL6</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Arhitectură + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.881.800,97</td><td style="padding:7px 8px;text-align:right">395.178,20</td><td style="padding:7px 8px;text-align:right;font-weight:600">2.276.979,17</td></tr>' +
             '</tbody>' +
           '<tfoot>' +
-            '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="3" style="padding:8px">TOTAL DECONTAT CUMULAT</td><td style="padding:8px;text-align:right;font-size:13px">5.593.376,77</td><td style="padding:8px;text-align:right">1.174.609,12</td><td style="padding:8px;text-align:right;font-size:13px">6.767.985,89</td></tr>' +
-            '<tr style="background:#FDEDEC"><td colspan="3" style="padding:7px 8px;font-weight:600;color:#C0392B">Rest de decontat</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">13.711.805,25</td><td style="padding:7px 8px;text-align:right;color:#C0392B">2.879.479,10</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">16.591.284,35</td></tr>' +
+            '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="3" style="padding:8px">TOTAL DECONTAT CUMULAT</td><td style="padding:8px;text-align:right;font-size:13px">5.547.816,22</td><td style="padding:8px;text-align:right">1.165.041,41</td><td style="padding:8px;text-align:right;font-size:13px">6.712.857,63</td></tr>' +
+            '<tr style="background:#FDEDEC"><td colspan="3" style="padding:7px 8px;font-weight:600;color:#C0392B">Rest de decontat</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">13.757.365,80</td><td style="padding:7px 8px;text-align:right;color:#C0392B">2.889.046,82</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">16.646.412,62</td></tr>' +
           '</tfoot>' +
         '</table>' +
       '</div>' +
@@ -10078,20 +10078,20 @@ function renderSL6(proj) {
             '<tr style="background:#E7F6E8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#186A3B">SL3</td><td style="padding:7px 8px;font-weight:600;color:#186A3B">DEFINITIV (la plată)</td><td style="padding:7px 8px;text-align:right">699.504,28</td><td style="padding:7px 8px;text-align:right">1,160752</td><td style="padding:7px 8px;text-align:right;font-weight:600">112.446,41</td><td style="padding:7px 8px;text-align:right">23.613,75</td><td style="padding:7px 8px;text-align:right;font-weight:600">136.060,15</td></tr>' +
             '<tr style="background:#E7F6E8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#186A3B">SL4</td><td style="padding:7px 8px;font-weight:600;color:#186A3B">DEFINITIV (la plată)</td><td style="padding:7px 8px;text-align:right">1.427.530,55</td><td style="padding:7px 8px;text-align:right">1,167711</td><td style="padding:7px 8px;text-align:right;font-weight:600">239.411,87</td><td style="padding:7px 8px;text-align:right">50.276,49</td><td style="padding:7px 8px;text-align:right;font-weight:600">289.688,36</td></tr>' +
             '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL5</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right">251.427,52</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">44.266,64</td><td style="padding:7px 8px;text-align:right;color:#7D6608">9.295,99</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">53.562,63</td></tr>' +
-          '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL6</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (ultim indice publicat, sept. 169,00)</td><td style="padding:7px 8px;text-align:right">1.914.861,52</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">337.132,89</td><td style="padding:7px 8px;text-align:right;color:#7D6608">70.797,91</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">407.930,80</td></tr>' +
+          '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL6</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (ultim indice publicat, sept. 169,00)</td><td style="padding:7px 8px;text-align:right">1.869.300,97</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">329.111,44</td><td style="padding:7px 8px;text-align:right;color:#7D6608">69.113,40</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">398.224,84</td></tr>' +
           '</tbody>' +
           '<tfoot>' +
             '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="4" style="padding:8px">TOTAL AJUSTĂRI CUMULATE (SL2–SL4, transmisibile)</td><td style="padding:8px;text-align:right;font-size:13px">447.788,59</td><td style="padding:8px;text-align:right">94.035,60</td><td style="padding:8px;text-align:right;font-size:13px">541.824,17</td></tr>' +
-            '<tr style="background:#5B4A1A;color:#fff;font-weight:600"><td colspan="4" style="padding:7px 8px;font-size:10px">Cumulat INTERN incl. SL5 + SL6 provizorii (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right;font-size:12px">829.188,12</td><td style="padding:7px 8px;text-align:right;font-size:10px">174.129,51</td><td style="padding:7px 8px;text-align:right;font-size:12px">1.003.317,63</td></tr>' +
+            '<tr style="background:#5B4A1A;color:#fff;font-weight:600"><td colspan="4" style="padding:7px 8px;font-size:10px">Cumulat INTERN incl. SL5 + SL6 provizorii (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right;font-size:12px">821.166,67</td><td style="padding:7px 8px;text-align:right;font-size:10px">174.129,51</td><td style="padding:7px 8px;text-align:right;font-size:12px">1.003.317,63</td></tr>' +
           '</tfoot>' +
         '</table>' +
       '</div>' +
-      '<div style="font-size:10px;color:var(--text-secondary);font-style:italic">Ajustarea se transmite beneficiarului doar când indicele e final: SL2 (iunie), SL3 (iulie) și SL4 (august) sunt DEFINITIVE și merg la plată. SL5 (44.266,64 lei) și SL6 (337.132,89 lei) sunt estimări de UZ INTERN pe indicele septembrie 2026 (169,00, provizoriu — Buletin 09/2026); indicele pentru octombrie 2026 nu e publicat. NU se transmit — se recalculează și se oficializează la publicarea/rectificarea indicilor. Baza SL6 (revizuită 11.12.2026, fără platformă) = execuția C+M 1.914.861,52 lei (asistența tehnică de 12.500 lei nu se indexează).</div>' +
+      '<div style="font-size:10px;color:var(--text-secondary);font-style:italic">Ajustarea se transmite beneficiarului doar când indicele e final: SL2 (iunie), SL3 (iulie) și SL4 (august) sunt DEFINITIVE și merg la plată. SL5 (44.266,64 lei) și SL6 (329.111,44 lei) sunt estimări de UZ INTERN pe indicele septembrie 2026 (169,00, provizoriu — Buletin 09/2026); indicele pentru octombrie 2026 nu e publicat. NU se transmit — se recalculează și se oficializează la publicarea/rectificarea indicilor. Baza SL6 (revizuită 16.12.2026, fără platformă și fără art. 32, 33, 37 Structură) = execuția C+M 1.869.300,97 lei (asistența tehnică de 12.500 lei nu se indexează).</div>' +
     '</div>' +
     '<div class="page-footer">PM Hub · EREN CONS SRL · 2026</div>';
 }
 
-function sl7Doc(ev){ if(ev){ev.preventDefault();} alert('Document generat local — folder „SL 7 / ver 11.12.2026”.\nLinkul Drive se completeaza dupa incarcare.'); return false; }
+function sl7Doc(ev){ if(ev){ev.preventDefault();} alert('Document generat local — folder „SL 7 / ver 16.12.2026”.\nLinkul Drive se completeaza dupa incarcare.'); return false; }
 
 function renderSL7(proj) {
   document.querySelectorAll('.submenu-item').forEach(function(i){ i.classList.remove('active'); });
@@ -10124,7 +10124,7 @@ function renderSL7(proj) {
       '</div>' +
 
       '<div style="background:#FEF9E7;border:1px solid #F7DC6F;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#7D6608">' +
-        '<i class="ti ti-folder"></i> Documente generate local (folder „SL 7 / ver 11.12.2026”). SL generată în eDevize la 15.12.2026, 101 pagini în total (SL 22 · foi de atașament 3 · anexe FA 70). Arhitectura include 3 articole de zidărie (BCA 20 cm 2,20 mc; cărămidă 30 cm 25,46 mc; cărămidă 25 cm 27,94 mc): 52.812,10 lei direct, 59.699,05 lei cu indirecte și profit. Parapetul tip 2 (art. 23) este decontat cu 1 buc. Numărul adresei de înaintare se completează după înregistrare. Cumulatul SL1–SL7 ține cont de scoaterea platformei din SL6 (revizie 11.12.2026).' +
+        '<i class="ti ti-folder"></i> Documente generate local (folder „SL 7 / ver 16.12.2026”). SL generată în eDevize la 15.12.2026, 101 pagini în total (SL 22 · foi de atașament 3 · anexe FA 70). Arhitectura include 3 articole de zidărie (BCA 20 cm 2,20 mc; cărămidă 30 cm 25,46 mc; cărămidă 25 cm 27,94 mc): 52.812,10 lei direct, 59.699,05 lei cu indirecte și profit. Parapetul tip 2 (art. 23) este decontat cu 1 buc. Numărul adresei de înaintare se completează după înregistrare. Cumulatul SL1–SL7 ține cont de scoaterea platformei din SL6 (revizie 11.12.2026).' +
       '</div>' +
 
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">' +
@@ -10157,7 +10157,7 @@ function renderSL7(proj) {
         '<div style="background:#FCE4D6;border-radius:8px;padding:12px;text-align:center">' +
           '<div style="font-size:10px;color:#854F0B;font-weight:700;margin-bottom:4px">DATA SL</div>' +
           '<div style="font-size:16px;font-weight:700;color:#854F0B">15.12.2026</div>' +
-          '<div style="font-size:10px;color:var(--text-secondary)">ver. 11.12.2026</div>' +
+          '<div style="font-size:10px;color:var(--text-secondary)">ver. 16.12.2026</div>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -10225,7 +10225,7 @@ function renderSL7(proj) {
         '</div>' +
         '<div style="background:#F5EEF8;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #6C3483">' +
           '<div style="font-size:10px;color:#6C3483;font-weight:700;margin-bottom:4px">DECONTAT SL1..SL6</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#6C3483">5.593.377</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#6C3483">5.547.816</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei · anterior</div>' +
         '</div>' +
         '<div style="background:#E0F4F6;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #117A8B">' +
@@ -10235,23 +10235,23 @@ function renderSL7(proj) {
         '</div>' +
         '<div style="background:#D6EAF8;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #1A5276">' +
           '<div style="font-size:10px;color:#1A5276;font-weight:700;margin-bottom:4px">CUMULAT SL1..SL7</div>' +
-          '<div style="font-size:16px;font-weight:700;color:#1A5276">5.840.944</div>' +
+          '<div style="font-size:16px;font-weight:700;color:#1A5276">5.795.384</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei fără TVA</div>' +
         '</div>' +
         '<div style="background:#FDEDEC;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #C0392B">' +
           '<div style="font-size:10px;color:#C0392B;font-weight:700;margin-bottom:4px">REST DE DECONTAT</div>' +
-          '<div style="font-size:15px;font-weight:700;color:#C0392B">13.464.238</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#C0392B">13.509.798</div>' +
           '<div style="font-size:10px;color:var(--text-secondary)">lei fără TVA</div>' +
         '</div>' +
         '<div style="background:#2C3E50;border-radius:8px;padding:12px;text-align:center;border-top:3px solid #566573">' +
           '<div style="font-size:10px;color:#AAB7B8;font-weight:700;margin-bottom:4px">PROGRES GLOBAL</div>' +
-          '<div style="font-size:22px;font-weight:700;color:#fff">30,26%</div>' +
+          '<div style="font-size:22px;font-weight:700;color:#fff">30,02%</div>' +
           '<div style="font-size:10px;color:#AAB7B8">din valoare totală</div>' +
         '</div>' +
       '</div>' +
       '<div style="margin-bottom:12px">' +
         '<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);margin-bottom:4px">' +
-          '<span>Progres decontare cumulat</span><span>30,26%</span>' +
+          '<span>Progres decontare cumulat</span><span>30,02%</span>' +
         '</div>' +
         '<div style="background:var(--grey-200);border-radius:4px;height:10px;position:relative">' +
           '<div style="background:#6C3483;border-radius:4px 0 0 4px;height:10px;width:3.25%;display:inline-block;vertical-align:top"></div>' +
@@ -10259,7 +10259,7 @@ function renderSL7(proj) {
           '<div style="background:#B9770E;height:10px;width:3.62%;display:inline-block;vertical-align:top"></div>' +
           '<div style="background:#0E6E6E;height:10px;width:7.40%;display:inline-block;vertical-align:top"></div>' +
           '<div style="background:#117A8B;height:10px;width:1.37%;display:inline-block;vertical-align:top"></div>' +
-          '<div style="background:#1E8449;height:10px;width:9.98%;display:inline-block;vertical-align:top"></div>' +
+          '<div style="background:#1E8449;height:10px;width:9.75%;display:inline-block;vertical-align:top"></div>' +
           '<div style="background:#D4AC0D;border-radius:0 4px 4px 0;height:10px;width:1.28%;display:inline-block;vertical-align:top"></div>' +
         '</div>' +
         '<div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">' +
@@ -10268,7 +10268,7 @@ function renderSL7(proj) {
           '<span style="font-size:10px;color:#B9770E">&#9632; SL3: +3,62%</span>' +
           '<span style="font-size:10px;color:#0E6E6E">&#9632; SL4: +7,40%</span>' +
           '<span style="font-size:10px;color:#117A8B">&#9632; SL5: +1,37%</span>' +
-          '<span style="font-size:10px;color:#1E8449">&#9632; SL6: +9,98%</span>' +
+          '<span style="font-size:10px;color:#1E8449">&#9632; SL6: +9,75%</span>' +
           '<span style="font-size:10px;color:#B7950B">&#9632; SL7: +1,28%</span>' +
         '</div>' +
       '</div>' +
@@ -10288,12 +10288,12 @@ function renderSL7(proj) {
             '<tr style="background:#FDF3E6;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#B9770E">SL3</td><td style="padding:7px 8px">Execuție</td><td style="padding:7px 8px;color:#555">Cap.4.1 + Cap.5 OS</td><td style="padding:7px 8px;text-align:right;font-weight:600">699.504,28</td><td style="padding:7px 8px;text-align:right">146.895,90</td><td style="padding:7px 8px;text-align:right;font-weight:600">846.400,18</td></tr>' +
             '<tr style="background:#E0F2F1;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#0E6E6E">SL4</td><td style="padding:7px 8px">Execuție</td><td style="padding:7px 8px;color:#555">Cap.4.1 Amenajare + Structură + Cap.5 OS</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.427.530,55</td><td style="padding:7px 8px;text-align:right">299.781,42</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.727.311,97</td></tr>' +
             '<tr style="background:#E0F4F6;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#117A8B">SL5</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Rețele el. + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">263.927,52</td><td style="padding:7px 8px;text-align:right">55.424,78</td><td style="padding:7px 8px;text-align:right;font-weight:600">319.352,30</td></tr>' +
-          '<tr style="background:#E9F7EF;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#1E8449">SL6</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Arhitectură + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.927.361,52</td><td style="padding:7px 8px;text-align:right">404.745,92</td><td style="padding:7px 8px;text-align:right;font-weight:600">2.332.107,44</td></tr>' +
+          '<tr style="background:#E9F7EF;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#1E8449">SL6</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Arhitectură + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">1.881.800,97</td><td style="padding:7px 8px;text-align:right">395.178,20</td><td style="padding:7px 8px;text-align:right;font-weight:600">2.276.979,17</td></tr>' +
             '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#B7950B">SL7</td><td style="padding:7px 8px">Execuție + AT</td><td style="padding:7px 8px;color:#555">Cap.4.1 Structură + Arhitectură + Cap.5 OS + Cap.3.8 AT</td><td style="padding:7px 8px;text-align:right;font-weight:600">247.567,36</td><td style="padding:7px 8px;text-align:right">51.989,15</td><td style="padding:7px 8px;text-align:right;font-weight:600">299.556,51</td></tr>' +
             '</tbody>' +
           '<tfoot>' +
-            '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="3" style="padding:8px">TOTAL DECONTAT CUMULAT</td><td style="padding:8px;text-align:right;font-size:13px">5.840.944,13</td><td style="padding:8px;text-align:right">1.226.598,27</td><td style="padding:8px;text-align:right;font-size:13px">7.067.542,40</td></tr>' +
-            '<tr style="background:#FDEDEC"><td colspan="3" style="padding:7px 8px;font-weight:600;color:#C0392B">Rest de decontat</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">13.464.237,89</td><td style="padding:7px 8px;text-align:right;color:#C0392B">2.827.489,96</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">16.291.727,85</td></tr>' +
+            '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="3" style="padding:8px">TOTAL DECONTAT CUMULAT</td><td style="padding:8px;text-align:right;font-size:13px">5.795.383,58</td><td style="padding:8px;text-align:right">1.217.030,55</td><td style="padding:8px;text-align:right;font-size:13px">7.012.414,13</td></tr>' +
+            '<tr style="background:#FDEDEC"><td colspan="3" style="padding:7px 8px;font-weight:600;color:#C0392B">Rest de decontat</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">13.509.798,44</td><td style="padding:7px 8px;text-align:right;color:#C0392B">2.837.057,67</td><td style="padding:7px 8px;text-align:right;font-weight:700;color:#C0392B">16.346.856,11</td></tr>' +
           '</tfoot>' +
         '</table>' +
       '</div>' +
@@ -10322,16 +10322,16 @@ function renderSL7(proj) {
             '<tr style="background:#E7F6E8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#186A3B">SL3</td><td style="padding:7px 8px;font-weight:600;color:#186A3B">DEFINITIV (la plată)</td><td style="padding:7px 8px;text-align:right">699.504,28</td><td style="padding:7px 8px;text-align:right">1,160752</td><td style="padding:7px 8px;text-align:right;font-weight:600">112.446,41</td><td style="padding:7px 8px;text-align:right">23.613,75</td><td style="padding:7px 8px;text-align:right;font-weight:600">136.060,15</td></tr>' +
             '<tr style="background:#E7F6E8;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#186A3B">SL4</td><td style="padding:7px 8px;font-weight:600;color:#186A3B">DEFINITIV (la plată)</td><td style="padding:7px 8px;text-align:right">1.427.530,55</td><td style="padding:7px 8px;text-align:right">1,167711</td><td style="padding:7px 8px;text-align:right;font-weight:600">239.411,87</td><td style="padding:7px 8px;text-align:right">50.276,49</td><td style="padding:7px 8px;text-align:right;font-weight:600">289.688,36</td></tr>' +
             '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL5</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right">251.427,52</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">44.266,64</td><td style="padding:7px 8px;text-align:right;color:#7D6608">9.295,99</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">53.562,63</td></tr>' +
-          '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL6</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (ultim indice publicat, sept. 169,00)</td><td style="padding:7px 8px;text-align:right">1.914.861,52</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">337.132,89</td><td style="padding:7px 8px;text-align:right;color:#7D6608">70.797,91</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">407.930,80</td></tr>' +
+          '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL6</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (ultim indice publicat, sept. 169,00)</td><td style="padding:7px 8px;text-align:right">1.869.300,97</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">329.111,44</td><td style="padding:7px 8px;text-align:right;color:#7D6608">69.113,40</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">398.224,84</td></tr>' +
           '<tr style="background:#FEF9E7;border-bottom:1px solid #EEE"><td style="padding:7px 8px;font-weight:700;color:#7D6608">SL7</td><td style="padding:7px 8px;color:#7D6608">provizoriu · uz intern (ultim indice publicat, sept. 169,00)</td><td style="padding:7px 8px;text-align:right">235.067,36</td><td style="padding:7px 8px;text-align:right">1,176061</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">41.386,25</td><td style="padding:7px 8px;text-align:right;color:#7D6608">8.691,11</td><td style="padding:7px 8px;text-align:right;font-weight:600;color:#7D6608">50.077,36</td></tr>' +
           '</tbody>' +
           '<tfoot>' +
             '<tr style="background:#2C3E50;color:#fff;font-weight:700"><td colspan="4" style="padding:8px">TOTAL AJUSTĂRI CUMULATE (SL2–SL4, transmisibile)</td><td style="padding:8px;text-align:right;font-size:13px">447.788,59</td><td style="padding:8px;text-align:right">94.035,60</td><td style="padding:8px;text-align:right;font-size:13px">541.824,17</td></tr>' +
-            '<tr style="background:#5B4A1A;color:#fff;font-weight:600"><td colspan="4" style="padding:7px 8px;font-size:10px">Cumulat INTERN incl. SL5–SL7 provizorii (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right;font-size:12px">870.574,37</td><td style="padding:7px 8px;text-align:right;font-size:10px">182.820,62</td><td style="padding:7px 8px;text-align:right;font-size:12px">1.053.394,99</td></tr>' +
+            '<tr style="background:#5B4A1A;color:#fff;font-weight:600"><td colspan="4" style="padding:7px 8px;font-size:10px">Cumulat INTERN incl. SL5–SL7 provizorii (In sept. 169,00)</td><td style="padding:7px 8px;text-align:right;font-size:12px">862.552,92</td><td style="padding:7px 8px;text-align:right;font-size:10px">182.820,62</td><td style="padding:7px 8px;text-align:right;font-size:12px">1.053.394,99</td></tr>' +
           '</tfoot>' +
         '</table>' +
       '</div>' +
-      '<div style="font-size:10px;color:var(--text-secondary);font-style:italic">Ajustarea se transmite beneficiarului doar când indicele e final: SL2 (iunie), SL3 (iulie) și SL4 (august) sunt DEFINITIVE și merg la plată. SL5 (44.266,64 lei), SL6 (337.132,89 lei) și SL7 (41.386,25 lei) sunt estimări de UZ INTERN pe indicele septembrie 2026 (169,00, provizoriu — Buletin 09/2026); indicii pentru octombrie și noiembrie 2026 nu sunt publicați. NU se transmit — se recalculează și se oficializează la publicarea/rectificarea indicilor. Baza SL7 = execuția C+M 235.067,36 lei (asistența tehnică de 12.500 lei nu se indexează).</div>' +
+      '<div style="font-size:10px;color:var(--text-secondary);font-style:italic">Ajustarea se transmite beneficiarului doar când indicele e final: SL2 (iunie), SL3 (iulie) și SL4 (august) sunt DEFINITIVE și merg la plată. SL5 (44.266,64 lei), SL6 (329.111,44 lei) și SL7 (41.386,25 lei) sunt estimări de UZ INTERN pe indicele septembrie 2026 (169,00, provizoriu — Buletin 09/2026); indicii pentru octombrie și noiembrie 2026 nu sunt publicați. NU se transmit — se recalculează și se oficializează la publicarea/rectificarea indicilor. Baza SL7 = execuția C+M 235.067,36 lei (asistența tehnică de 12.500 lei nu se indexează).</div>' +
     '</div>' +
     '<div class="page-footer">PM Hub · EREN CONS SRL · 2026</div>';
 }

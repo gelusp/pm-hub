@@ -1063,8 +1063,8 @@ function renderContractSintezaAcademia() {
 
   // Contracte de subantrepriză
   var SUBS = [
-    {scope:'Demolare Pavilion B1 (bloc alimentar existent) + bazin de incendiu', furnizor:'General Util Cons', nr:'ctr 240 · 07.12.2026', buget:2297030.30, contract:915719.38, venit:3527377.95, stare:'În semnare',
-     nota:'Buget = deviz intern demolare (2.297.030,30 lei), referință. Contract: 171.197,70 EUR × 5,3489 (curs BNR 04.12.2026, provizoriu — final = curs BNR la data semnării). Termen: 11.01.2027 – 10.04.2027. Economia vine din concasare (buget 1.572.630 lei, inclusiv 757.835 lei taxe eliminare deșeuri, vs 59.507 lei la GU; presupunere: GU nu percepe taxa). La transport GU e peste buget (288.306 vs 114.758 lei). Venit beneficiar = 3.527.377,95 lei fără TVA (Cap.1.2.1 Ob.1 Demolare clădire existentă, oferta inițială — anexă la contract; DTAD transmis de ANMB are 4.056.378,97 și s-a cerut revenirea la valoarea din ofertă, observații DTAD 04.12.2026). Bazinul de incendiu nu are linie separată nici în buget, nici în F3 — de confirmat acoperirea. Anexa ERP: mapare pe cele 15 linii de buget (preț pe fiecare linie).'}
+    {scope:'Demolare Pavilion B1 (bloc alimentar existent) + bazin de incendiu', furnizor:'General Util Cons', nr:'ctr 240 · 07.12.2026', buget:2297030.30, contract:915719.38, venit:3527377.95, stare:'Semnat',
+     nota:'SEMNAT (confirmat de Gelu la 19.12.2026); valorile sunt cele din contractul semnat. Buget = deviz intern demolare (2.297.030,30 lei), referință. Contract: 171.197,70 EUR × 5,3489 (curs BNR 04.12.2026), conform contractului semnat. Termen: 11.01.2027 – 10.04.2027. Economia vine din concasare (buget 1.572.630 lei, inclusiv 757.835 lei taxe eliminare deșeuri, vs 59.507 lei la GU; presupunere: GU nu percepe taxa). La transport GU e peste buget (288.306 vs 114.758 lei). Venit beneficiar = 3.527.377,95 lei fără TVA (Cap.1.2.1 Ob.1 Demolare clădire existentă, oferta inițială — anexă la contract; DTAD transmis de ANMB are 4.056.378,97 și s-a cerut revenirea la valoarea din ofertă, observații DTAD 04.12.2026). Bazinul de incendiu nu are linie separată nici în buget, nici în F3 — de confirmat acoperirea. Anexa ERP: mapare pe cele 15 linii de buget (preț pe fiecare linie).'}
   ];
   var sInc = SUBS.filter(function(c,i){return !_acsOff[i];}), nExcl = SUBS.length - sInc.length;
   var sTotB = sInc.reduce(function(a,c){return a+c.buget;},0), sTotC = sInc.reduce(function(a,c){return a+c.contract;},0), sDelta = sTotB - sTotC, sTotV = sInc.reduce(function(a,c){return a+c.venit;},0), sMarj = sTotV - sTotC;
@@ -1511,8 +1511,10 @@ var PLAN_CONTRACT_ACADEMIA = [
   "intern": "30.10.2026",
   "livrabil": "Contract de subcontractare, acord AC",
   "temei": "CG cl. 7.4; Aviz Cultură 1360/Z/05.12.2024; CS cap. 9",
-  "obs": "AC răspunde în 30 de zile de la cerere (tacit aprobat la expirare); subcontractantul nu începe înainte de transmiterea subcontractului. Termen cerere: 02.11, nu data contractării. Amplasament în sit arheologic RAN 60428.40 și LMI CT-I-s-A-02555. Apărarea AC în dosarul 1503 presupune declararea după semnare. Condiționează săpăturile și demolarea (din 25.01.2027 în graficul ofertei). Dacă subcontractantul era declarat în ofertă, se aplică cl. 7.3 (la semnare). Minuta 28.10.2026 (acț. 2): demers în curs la Muzeul de Istorie Constanța pentru acordul de supraveghere arheologică. Minuta 05.11.2026 (acț. 5): încheierea contractului cu Cultura este URGENTĂ.",
-  "prio": "critic",
+  "obs": "AC răspunde în 30 de zile de la cerere (tacit aprobat la expirare); subcontractantul nu începe înainte de transmiterea subcontractului. Termen cerere: 02.11, nu data contractării. Amplasament în sit arheologic RAN 60428.40 și LMI CT-I-s-A-02555. Apărarea AC în dosarul 1503 presupune declararea după semnare. Condiționează săpăturile și demolarea (din 25.01.2027 în graficul ofertei). Dacă subcontractantul era declarat în ofertă, se aplică cl. 7.3 (la semnare). Minuta 28.10.2026 (acț. 2): demers în curs la Muzeul de Istorie Constanța pentru acordul de supraveghere arheologică. Minuta 05.11.2026 (acț. 5): încheierea contractului cu Cultura este URGENTĂ. 19.12.2026 (Gelu): supravegherea arheologică a fost demarată (contractarea subcontractantului demarată din 24.11.2026); acțiunea nu mai este critică. Data realizării — de confirmat.",
+  "prio": "normal",
+  "stare": "realizat",
+  "realizat": "24.11.2026",
   "faza": "A"
  },
  {
@@ -1697,7 +1699,9 @@ var PLAN_CONTRACT_ACADEMIA = [
   "intern": "15.11.2026",
   "livrabil": "Gantt tipărit + editabil",
   "temei": "CS cap. 8.1",
-  "obs": "AC aprobă sau returnează în 5 zile lucrătoare",
+  "obs": "AC aprobă sau returnează în 5 zile lucrătoare Minuta internă 16.12.2026 (acț. 1): graficul revizuit (rev 01, dată de referință 05.12.2026) a fost transmis; adresa de înaintare nr. 14076/05.12.2026 e în Documente transmise. Data realizării 17.12.2026 — de confirmat cu data înregistrării la ieșire.",
+  "stare": "realizat",
+  "realizat": "17.12.2026",
   "prio": "normal",
   "faza": "B"
  },
@@ -1706,10 +1710,10 @@ var PLAN_CONTRACT_ACADEMIA = [
   "task": "Planul calității, specific contractului (SR EN ISO 9001:2015, SR ISO 10005:2007, HG 766/1997 anexa 2), cu structura organizațională, managementul documentelor, resurse, comunicare, neconformități",
   "resp": "EREN CONS (CQ)",
   "term": "19.11.2026",
-  "intern": "15.11.2026",
+  "intern": "21.12.2026",
   "livrabil": "Planul calității",
   "temei": "CS cap. 7.1",
-  "obs": "AC aprobă sau returnează în 7 zile; se actualizează după PT",
+  "obs": "AC aprobă sau returnează în 7 zile; se actualizează după PT Minuta internă 16.12.2026 (acț. 2): Planul calității și Planul general de control al calității se întocmesc și se transmit până luni 21.12.2026 (termenul contractual 19.11.2026 e depășit). Documentul a fost întocmit (Planul calității, 10.11.2026; PCCVI) și e pe serverul firmei; originalele ajung la șantier săptămâna viitoare, prin E. Provian. De transmis Supervizorului.",
   "prio": "normal",
   "faza": "B"
  },
@@ -1718,10 +1722,10 @@ var PLAN_CONTRACT_ACADEMIA = [
   "task": "Planul general de control al calității lucrărilor",
   "resp": "EREN CONS (CQ)",
   "term": "19.11.2026",
-  "intern": "15.11.2026",
+  "intern": "21.12.2026",
   "livrabil": "PGCC",
   "temei": "CS cap. 7.2",
-  "obs": "AC aprobă sau returnează în 5 zile",
+  "obs": "AC aprobă sau returnează în 5 zile Minuta internă 16.12.2026 (acț. 2): Planul calității și Planul general de control al calității se întocmesc și se transmit până luni 21.12.2026 (termenul contractual 19.11.2026 e depășit). Documentul a fost întocmit (PCCVI, 05.11.2026) și e pe serverul firmei; originalele ajung la șantier săptămâna viitoare. De transmis Supervizorului.",
   "prio": "normal",
   "faza": "B"
  },
@@ -1730,10 +1734,10 @@ var PLAN_CONTRACT_ACADEMIA = [
   "task": "Planul de securitate și sănătate al contractantului și subcontractanților, care integrează planul de securitate și coordonare",
   "resp": "EREN CONS (SSM)",
   "term": "19.11.2026",
-  "intern": "15.11.2026",
+  "intern": "21.12.2026",
   "livrabil": "Plan SSM",
   "temei": "CS cap. 8.2",
-  "obs": "Se aprobă de coordonatorul SSM înainte de începerea lucrărilor Minuta 05.11.2026 (acț. 18): se pregătesc toate documentele SSM.",
+  "obs": "Se aprobă de coordonatorul SSM înainte de începerea lucrărilor Minuta 05.11.2026 (acț. 18): se pregătesc toate documentele SSM. Minuta internă 16.12.2026 (acț. 5, punct deschis SSM): documentele SSM necesare înainte de demolare (plan SSM, convenție SSM, instruiri, regulament de șantier), termen intern 21.12.2026. Demolarea începe 11.01.2027. Planul propriu SSM (05.11.2026) și formularele semnate au fost întocmite de L. Cojocariu (17.12.2026); originalele ajung la șantier săptămâna viitoare. De verificat avizul coordonatorului SSM.",
   "prio": "normal",
   "faza": "B"
  },
@@ -1742,10 +1746,10 @@ var PLAN_CONTRACT_ACADEMIA = [
   "task": "Planul de management al deșeurilor (inclusiv valorificare și reciclare)",
   "resp": "EREN CONS",
   "term": "19.11.2026",
-  "intern": "",
+  "intern": "21.12.2026",
   "livrabil": "Plan deșeuri",
   "temei": "CS cap. 11.2",
-  "obs": "",
+  "obs": "Minuta internă 16.12.2026 (acț. 7): gestionarea deșeurilor din demolare (operator autorizat, trasabilitate, documente de predare), termen intern 21.12.2026. Planul de management al deșeurilor și planurile de mediu (05.11.2026) au fost întocmite de L. Cojocariu (17.12.2026); originalele ajung la șantier săptămâna viitoare. Contractul de deșeuri e la Achizitor.",
   "prio": "normal",
   "faza": "B"
  },
@@ -1776,24 +1780,24 @@ var PLAN_CONTRACT_ACADEMIA = [
  {
   "nr": "24a",
   "task": "Întocmirea matricei de comunicare (cine comunică cu cine, către investitor și supervizor, în copie)",
-  "resp": "de stabilit",
+  "resp": "Gelu Spătaru",
   "term": "12.11.2026",
-  "intern": "12.11.2026",
+  "intern": "21.12.2026",
   "livrabil": "—",
   "temei": "Minută internă 05.11.2026, acț. 11; CG cl. 4",
-  "obs": "Corespondența se face către investitor ȘI supervizor (decizie 05.11.2026); adresele oficiale de email sunt în adresa ACz-N 856/30.10.2026. Termen: maximum 5 zile de la 07.11.2026 (12.11.2026); responsabilul se stabilește.",
+  "obs": "Corespondența se face către investitor ȘI supervizor (decizie 05.11.2026); adresele oficiale de email sunt în adresa ACz-N 856/30.10.2026. Termen: maximum 5 zile de la 07.11.2026 (12.11.2026);  Minuta internă 16.12.2026 (decizie 2 și acț. 9): mailurile se trimit cu toți în CC; se creează grupul de adrese „Adrese oficiale Academia Navala” în Outlook, ca să nu se omită nimeni. Responsabil: Gelu Spătaru (stabilit 19.12.2026).",
   "prio": "normal",
   "faza": "B"
  },
  {
   "nr": "24b",
   "task": "Planul de management al traficului și planul de organizare a șantierului: verificarea tramei stradale și a tonajului admis, identificarea zonelor cu lucrări edilitare",
-  "resp": "de stabilit",
+  "resp": "Gelu Spătaru",
   "term": "12.11.2026",
-  "intern": "12.11.2026",
+  "intern": "21.12.2026",
   "livrabil": "—",
   "temei": "Minută internă 05.11.2026, acț. 13",
-  "obs": "Se corelează cu procedura de acces în unitatea militară și cu POE/DTOE. Termen: maximum 5 zile de la 07.11.2026 (12.11.2026); responsabilul se stabilește.",
+  "obs": "Se corelează cu procedura de acces în unitatea militară și cu POE/DTOE. Termen: maximum 5 zile de la 07.11.2026 (12.11.2026);  Minuta internă 16.12.2026 (acț. 6): planul de trafic și organizarea de șantier, termen intern 21.12.2026. Responsabil: Gelu Spătaru (stabilit 19.12.2026).",
   "prio": "normal",
   "faza": "B"
  },
@@ -1847,27 +1851,67 @@ var PLAN_CONTRACT_ACADEMIA = [
  },
  {
   "nr": "24g",
-  "task": "Demararea contractului de proiectare cu BEMEL AG: lansarea efectivă a proiectării (etapa 1 DTAD, apoi DTAC) cu termene, livrabile și responsabili clari, ca să se încadreze în termenele contractuale",
+  "task": "ÎNCHISĂ PRIN DECIZIE: nu se mai încheie contract de proiectare cu BEMEL AG; raportul cu BEMEL rămâne reglementat de Acordul de asociere. (Inițial: demararea contractului de proiectare cu BEMEL AG: lansarea efectivă a proiectării (etapa 1 DTAD, apoi DTAC) cu termene, livrabile și responsabili clari, ca să se încadreze în termenele contractuale)",
   "resp": "EREN CONS (lider) + BEMEL",
   "term": "09.11.2026",
   "intern": "09.11.2026",
   "livrabil": "Act de lansare a proiectării către BEMEL (formă de stabilit), cu calendar DTAD / DTAC",
   "temei": "Ordin de începere 05.11.2026; Acord de asociere nr. 01/28.07.2025; minută Academia",
-  "obs": "Acțiune URGENTĂ adăugată la cererea lui Gelu (08.11.2026). Proiectarea a început la 05.11.2026: DTAD în 30 de zile (05.12.2026), DTAC până la 05.03.2027. Termen intern provizoriu 09.11.2026 — de confirmat. Status 08.11.2026: mail trimis către BEMEL (solicitat draft contract de proiectare, informare despre plata directă); se așteaptă draftul, termen solicitat 12.11.2026.",
-  "prio": "critic",
+  "obs": "Acțiune URGENTĂ adăugată la cererea lui Gelu (08.11.2026). Proiectarea a început la 05.11.2026: DTAD în 30 de zile (05.12.2026), DTAC până la 05.03.2027. Termen intern provizoriu 09.11.2026 — de confirmat. Status 08.11.2026: mail trimis către BEMEL (solicitat draft contract de proiectare, informare despre plata directă); se așteaptă draftul, termen solicitat 12.11.2026. Decizie Gelu 19.12.2026: cu BEMEL nu se încheie contract de proiectare, rămâne acordul de asociere; proiectarea continuă conform ordinului de începere (DTAD, apoi DTAC până la 05.03.2027).",
+  "prio": "normal",
+  "stare": "realizat",
+  "realizat": "19.12.2026",
   "faza": "B"
  },
  {
    "nr": "24h",
-   "task": "Act adițional la Acordul de asociere cu BEMEL (și ICCO): drept de regres între asociați, contragaranție a BEMEL pentru partea sa din garanția de bună execuție, obligații cu termene pentru asistența tehnică / dispozițiile de șantier / listele de cantități (cu penalități și remediere), reținerea din plata directă, procedura de comunicare cu AC; contractul de proiectare ca anexă",
+   "task": "ÎNCHISĂ PRIN DECIZIE: nu se mai încheie act adițional la Acordul de asociere cu BEMEL (și ICCO). (Inițial: act adițional la Acordul de asociere cu BEMEL (și ICCO): drept de regres între asociați, contragaranție a BEMEL pentru partea sa din garanția de bună execuție, obligații cu termene pentru asistența tehnică / dispozițiile de șantier / listele de cantități (cu penalități și remediere), reținerea din plata directă, procedura de comunicare cu AC; contractul de proiectare ca anexă)",
    "resp": "EREN CONS (Gelu + juridic) + BEMEL + ICCO",
    "term": "20.11.2026",
    "intern": "20.11.2026",
    "livrabil": "Act adițional semnat de toți asociații; contract de proiectare ca anexă",
    "temei": "Aviz juridic 16.11.2026; Acord de asociere nr. 01/28.07.2025 (art. 5, 6.3, 6.4)",
-   "obs": "Adăugat la cererea lui Gelu (16.11.2026), pe baza avizului juridicului: acordul actual nu prevede regres, contragaranție, pârghii față de BEMEL pe parcurs sau procedura de comunicare cu AC. Legat de acțiunea 24g. Termen intern provizoriu 20.11.2026 — de confirmat.",
-   "prio": "critic",
+   "obs": "Adăugat la cererea lui Gelu (16.11.2026), pe baza avizului juridicului: acordul actual nu prevede regres, contragaranție, pârghii față de BEMEL pe parcurs sau procedura de comunicare cu AC. Legat de acțiunea 24g. Termen intern provizoriu 20.11.2026 — de confirmat. Decizie Gelu 19.12.2026: actul adițional nu se mai încheie; rămâne Acordul de asociere în forma actuală, care nu prevede regres între asociați, contragaranție sau procedura de comunicare cu AC (aviz juridic 16.11.2026).",
+   "prio": "normal",
+   "stare": "realizat",
+   "realizat": "19.12.2026",
    "faza": "B"
+ },
+ {
+  "nr": "24i",
+  "task": "Verificarea experților cheie și non-cheie din ofertă față de echipa care lucrează efectiv; experții cheie sunt cei din licitație sau se înlocuiesc numai conform procedurii",
+  "resp": "Gelu Spătaru",
+  "term": "21.12.2026",
+  "intern": "21.12.2026",
+  "livrabil": "Tabel experți ofertă vs. efectiv",
+  "temei": "Minuta internă 16.12.2026, decizia 1 și acț. 3; minuta 16.11.2026, pct. 01/03",
+  "obs": "Orice înlocuire a personalului cheie se face cu consimțământul prealabil al Investitorului (minuta 16.11.2026). Experiența experților cheie a contat 40% la atribuire. Responsabil: Gelu Spătaru (stabilit 19.12.2026).",
+  "prio": "normal",
+  "faza": "B"
+ },
+ {
+  "nr": "24j",
+  "task": "Notificările și documentele justificative pentru înlocuirile de personal, inclusiv șeful de șantier din ofertă",
+  "resp": "Gelu Spătaru",
+  "term": "21.12.2026",
+  "intern": "21.12.2026",
+  "livrabil": "Notificări de înlocuire + CV și documente",
+  "temei": "Minuta internă 16.12.2026, acț. 4",
+  "obs": "Se depun către Investitor și Supervizor; înlocuitorul nu preia funcția înainte de acord. Depinde de 24i. Responsabil: Gelu Spătaru (stabilit 19.12.2026).",
+  "prio": "normal",
+  "faza": "B"
+ },
+ {
+  "nr": "24k",
+  "task": "Contract de salubritate pentru șantier (deșeuri menajere din organizarea de șantier, separat de deșeurile din demolare)",
+  "resp": "Gelu Spătaru",
+  "term": "21.12.2026",
+  "intern": "21.12.2026",
+  "livrabil": "Contract de salubritate semnat",
+  "temei": "Minuta internă 16.12.2026, acț. 8",
+  "obs": "Trebuie să existe înainte de începerea demolării (11.01.2027). Responsabil: Gelu Spătaru (stabilit 19.12.2026).",
+  "prio": "normal",
+  "faza": "B"
  }
 ];
 

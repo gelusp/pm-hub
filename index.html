@@ -505,8 +505,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
             <i class="ti ti-chevron-down chevron" id="chev-academia-minute-beneficiar" style="font-size:11px"></i>
           </div>
           <div class="submenu" id="sub-academia-minute-beneficiar" style="margin-left:14px;border-left:2px solid var(--grey-200)">
-            <div class="submenu-item" id="item-academia-minute-beneficiar-empty" style="opacity:.6;cursor:default">
-              <i class="ti ti-calendar-off" style="color:#6C3483"></i> Nicio minută încă
+            <div class="submenu-item" id="item-academia-minute-ben1" onclick="renderMinutaBenAcademia1()">
+              <i class="ti ti-calendar-event" style="color:#6C3483"></i> 16.12.2026 · Ședință progres
             </div>
           </div>
         </div>
@@ -1258,6 +1258,9 @@ function renderAcademiaAnalizaOferta() {
 }
 
 var DOCS_BENEF_ACADEMIA = [
+  { k:202612161, d:'16.12.2026', cat:'SUPERVIZOR', nr:'GHL-83/IE-9402/16.12.2026', titlu:'Minută ședință progres 16.12.2026',
+    desc:'Minuta ședinței de progres din 16.12.2026 (U.M. 02192, ora 14:00), întocmită de Consultant și semnată de cei 10 participanți. Consemnează: mobilizarea proiectantului (7 proiectanți, 2 verificatori), DTAD transmis de Investitor la 02.12.2026 pentru autorizația de desființare, Planul general SSM al proiectantului, conținutul DTAD, graficul de execuție transmis în termen și actualizarea lunară până pe 10 ale lunii. Nu consemnează discuția despre normativul PSI.',
+    color:'#1A5276', bg:'#EBF5FB', icon:'ti-file-description', url:'' },
   { k:202612051, d:'05.12.2026', cat:'EREN CONS', nr:'Nr. 14076/05.12.2026',
     titlu:'Adresă de înaintare — Grafic de eșalonare calendaristică Gantt revizuit (Program de Execuție, clauza 17.1)',
     desc:'Adresă EREN CONS (Lider al Asocierii EREN CONS – ICCO INSTAL – BEMEL AG) către Supervizor (GHALLARD SYS, în atenția ing. Gabriela Alexandru), cu spre știință Beneficiarul (M.Ap.N. prin U.M. 02192), BEMEL AG și ICCO INSTAL. Ref. contract AP 7189/21.09.2026, cod proiect 2024-I-1369 B.A. Înaintează, conform clauzei 17 din Condițiile Generale (termen 30 de zile de la Data de Începere 05.11.2026), graficul de eșalonare calendaristică Gantt revizuit al întregului Contract (proiectare și execuție), cu drumul critic evidențiat, pe suport hârtie și în format electronic editabil. Fără raport descriptiv (clauza 17.3). Semnată și ștampilată.',
@@ -1621,7 +1624,7 @@ var PLAN_CONTRACT_ACADEMIA = [
   "intern": "",
   "livrabil": "Adresă + atestate",
   "temei": "CS cap. 3.1",
-  "obs": "Daraban, Boldișor, Diaconescu, Ivan, Popovici",
+  "obs": "Daraban, Boldișor, Diaconescu, Ivan, Popovici Minuta Supervizorului din 16.12.2026 (pct. 2) menționează doar doi verificatori de proiect, Boldișor Mircea și Gabriel Ivan (colaboratori BEMEL), nu toți cei 5 din listă — de clarificat cu BEMEL cine verifică ce specialitate.",
   "prio": "normal",
   "faza": "A"
  },
@@ -1699,9 +1702,9 @@ var PLAN_CONTRACT_ACADEMIA = [
   "intern": "15.11.2026",
   "livrabil": "Gantt tipărit + editabil",
   "temei": "CS cap. 8.1",
-  "obs": "AC aprobă sau returnează în 5 zile lucrătoare Minuta internă 16.12.2026 (acț. 1): graficul revizuit (rev 01, dată de referință 05.12.2026) a fost transmis; adresa de înaintare nr. 14076/05.12.2026 e în Documente transmise. Data realizării 17.12.2026 — de confirmat cu data înregistrării la ieșire.",
+  "obs": "AC aprobă sau returnează în 5 zile lucrătoare (CG 17.4: analiza Supervizorului în 15 zile; lipsa răspunsului = acceptare). Graficul revizuit (rev 01, dată de referință 05.12.2026) a fost transmis cu adresa nr. 14076/05.12.2026 către Supervizor (GHALLARD SYS), spre știință Beneficiarul, BEMEL și ICCO; adresa e în Documente contract (minuta 16.12.2026, acț. 1). Termenul CG 17.1 era 30 de zile de la Data de începere (05.11.2026 → 05.12.2026); reținerea din Acordul Contractual (4.000 lei/zi, cl. 17.6) se poate aplica numai cu respectarea cl. 69b. Urmează acceptarea Supervizorului (devine Program de Referință, CG 17.8). Minuta Supervizorului din 16.12.2026 (GHL-83/IE-9402, semnată de toți participanții, pct. 7) consemnează: „Antreprenorul a transmis Graficul de execuție în termenul legal”.",
   "stare": "realizat",
-  "realizat": "17.12.2026",
+  "realizat": "05.12.2026",
   "prio": "normal",
   "faza": "B"
  },
@@ -1761,7 +1764,7 @@ var PLAN_CONTRACT_ACADEMIA = [
   "intern": "15.11.2026",
   "livrabil": "Plan de management al riscurilor",
   "temei": "Anexa CNSC, modificări AP 5052 pct. 3",
-  "obs": "",
+  "obs": "În folderul „19. SSM, Planul calității, etc, solicitate de Supervizor” nu există încă un fișier pentru acest plan (verificat 22.12.2026) — de întocmit; vezi 24q.",
   "prio": "normal",
   "faza": "B"
  },
@@ -1797,7 +1800,7 @@ var PLAN_CONTRACT_ACADEMIA = [
   "intern": "21.12.2026",
   "livrabil": "—",
   "temei": "Minută internă 05.11.2026, acț. 13",
-  "obs": "Se corelează cu procedura de acces în unitatea militară și cu POE/DTOE. Termen: maximum 5 zile de la 07.11.2026 (12.11.2026);  Minuta internă 16.12.2026 (acț. 6): planul de trafic și organizarea de șantier, termen intern 21.12.2026. Responsabil: Gelu Spătaru (stabilit 19.12.2026).",
+  "obs": "Se corelează cu procedura de acces în unitatea militară și cu POE/DTOE. Termen: maximum 5 zile de la 07.11.2026 (12.11.2026);  Minuta internă 16.12.2026 (acț. 6): planul de trafic și organizarea de șantier, termen intern 21.12.2026. Responsabil: Gelu Spătaru (stabilit 19.12.2026). În folderul „19. …solicitate de Supervizor” nu există încă fișierul pentru planul de trafic / organizare de șantier (verificat 22.12.2026); vezi 24q.",
   "prio": "normal",
   "faza": "B"
  },
@@ -1864,18 +1867,18 @@ var PLAN_CONTRACT_ACADEMIA = [
   "faza": "B"
  },
  {
-   "nr": "24h",
-   "task": "ÎNCHISĂ PRIN DECIZIE: nu se mai încheie act adițional la Acordul de asociere cu BEMEL (și ICCO). (Inițial: act adițional la Acordul de asociere cu BEMEL (și ICCO): drept de regres între asociați, contragaranție a BEMEL pentru partea sa din garanția de bună execuție, obligații cu termene pentru asistența tehnică / dispozițiile de șantier / listele de cantități (cu penalități și remediere), reținerea din plata directă, procedura de comunicare cu AC; contractul de proiectare ca anexă)",
-   "resp": "EREN CONS (Gelu + juridic) + BEMEL + ICCO",
-   "term": "20.11.2026",
-   "intern": "20.11.2026",
-   "livrabil": "Act adițional semnat de toți asociații; contract de proiectare ca anexă",
-   "temei": "Aviz juridic 16.11.2026; Acord de asociere nr. 01/28.07.2025 (art. 5, 6.3, 6.4)",
-   "obs": "Adăugat la cererea lui Gelu (16.11.2026), pe baza avizului juridicului: acordul actual nu prevede regres, contragaranție, pârghii față de BEMEL pe parcurs sau procedura de comunicare cu AC. Legat de acțiunea 24g. Termen intern provizoriu 20.11.2026 — de confirmat. Decizie Gelu 19.12.2026: actul adițional nu se mai încheie; rămâne Acordul de asociere în forma actuală, care nu prevede regres între asociați, contragaranție sau procedura de comunicare cu AC (aviz juridic 16.11.2026).",
-   "prio": "normal",
-   "stare": "realizat",
-   "realizat": "19.12.2026",
-   "faza": "B"
+  "nr": "24h",
+  "task": "ÎNCHISĂ PRIN DECIZIE: nu se mai încheie act adițional la Acordul de asociere cu BEMEL (și ICCO). (Inițial: act adițional la Acordul de asociere cu BEMEL (și ICCO): drept de regres între asociați, contragaranție a BEMEL pentru partea sa din garanția de bună execuție, obligații cu termene pentru asistența tehnică / dispozițiile de șantier / listele de cantități (cu penalități și remediere), reținerea din plata directă, procedura de comunicare cu AC; contractul de proiectare ca anexă)",
+  "resp": "EREN CONS (Gelu + juridic) + BEMEL + ICCO",
+  "term": "20.11.2026",
+  "intern": "20.11.2026",
+  "livrabil": "Act adițional semnat de toți asociații; contract de proiectare ca anexă",
+  "temei": "Aviz juridic 16.11.2026; Acord de asociere nr. 01/28.07.2025 (art. 5, 6.3, 6.4)",
+  "obs": "Adăugat la cererea lui Gelu (16.11.2026), pe baza avizului juridicului: acordul actual nu prevede regres, contragaranție, pârghii față de BEMEL pe parcurs sau procedura de comunicare cu AC. Legat de acțiunea 24g. Termen intern provizoriu 20.11.2026 — de confirmat. Decizie Gelu 19.12.2026: actul adițional nu se mai încheie; rămâne Acordul de asociere în forma actuală, care nu prevede regres între asociați, contragaranție sau procedura de comunicare cu AC (aviz juridic 16.11.2026).",
+  "prio": "normal",
+  "stare": "realizat",
+  "realizat": "19.12.2026",
+  "faza": "B"
  },
  {
   "nr": "24i",
@@ -1910,6 +1913,130 @@ var PLAN_CONTRACT_ACADEMIA = [
   "livrabil": "Contract de salubritate semnat",
   "temei": "Minuta internă 16.12.2026, acț. 8",
   "obs": "Trebuie să existe înainte de începerea demolării (11.01.2027). Responsabil: Gelu Spătaru (stabilit 19.12.2026).",
+  "prio": "normal",
+  "faza": "B"
+ },
+ {
+  "nr": "24l",
+  "task": "Adresa de informare BEMEL nr. E.P.2026.0069/11.12.2026 către Beneficiar (spre știință Supervizor și EREN CONS): rezultatele analizei de securitate la incendiu pentru DTAC față de SF și Acordul de principiu SSI nr. 111/11.03.2025 (30 de poziții), cu documentația pentru ISU spre confirmare",
+  "resp": "BEMEL",
+  "term": "11.12.2026",
+  "intern": "11.12.2026",
+  "livrabil": "Adresă E.P.2026.0069/11.12.2026 + documentația ISU spre confirmare",
+  "temei": "Normativ P118/1-2025; Legea 169/2026; Norme M.87/2021; clarificări licitație",
+  "obs": "Transmisă Beneficiarului; documentația pentru ISU (spre confirmare, 11.12.2026) transmisă. Adresa e în Documente contract. Impactul de cost și de durată urmează să fie cuantificat (pct. 24n).",
+  "prio": "normal",
+  "stare": "realizat",
+  "realizat": "11.12.2026",
+  "faza": "B"
+ },
+ {
+  "nr": "24m",
+  "task": "Notificare de revendicare (CG 69a.1) către Beneficiar, cu copie Supervizor, privind schimbarea cerințelor PSI (P118/1-2025 față de SF și Acordul SSI); include și notificarea CG 8.4 către Supervizor pentru neconcordanțe în Cerințele Beneficiarului",
+  "resp": "Gelu Spătaru",
+  "term": "10.01.2027",
+  "intern": "05.01.2027",
+  "livrabil": "Notificare înregistrată la Beneficiar (copie Supervizor)",
+  "temei": "CG 69a.1, 68.1 lit. (d) și (k), 68.2, 8.4, 8.5, 48.8, 35, 55; adresa BEMEL E.P.2026.0069/11.12.2026",
+  "obs": "Se depune pentru păstrarea drepturilor: normativul obligă la proiectarea indicată de BEMEL, iar Beneficiarul a înțeles în ședința din 16.12.2026. Termen CG 69a.1: 30 de zile de la data apariției (11.12.2026 → 10.01.2027); CG 8.4: 90 de zile de la Data de începere (→ 03.02.2027). Draft pe modelul Eren în Documente contract; trimis la juridic pe 22.12.2026 — se așteaptă avizul (reminder 29.12.2026 și 05.01.2027). Riscuri de analizat de juridic: clarificările din licitație (P118/1-2025 la PT, SF menținut), P118/1-2025 aplicabil înaintea Datei de Referință, data de la care curge termenul.",
+  "prio": "critic",
+  "faza": "B"
+ },
+ {
+  "nr": "24n",
+  "task": "Detalierea revendicării (CG 69a.2): impact de cost și de durată al schimbării cerințelor PSI, cu defalcare pe proiectare/execuție, cheltuieli indirecte și alte costuri",
+  "resp": "Gelu Spătaru + BEMEL",
+  "term": "09.02.2027",
+  "intern": "22.01.2027",
+  "livrabil": "Revendicare detaliată (timp + cost) către Beneficiar",
+  "temei": "CG 69a.2, 35, 55, 68.2",
+  "obs": "Termen: 30 de zile de la data notificării (24m); 09.02.2027 e termenul maxim dacă notificarea se depune pe 10.01.2027 — se recalculează după data înregistrării. Pornește de la lista de 30 de poziții din adresa BEMEL și de la solicitarea către BEMEL privind diferențele cantitative față de SF (12.12.2026).",
+  "prio": "normal",
+  "faza": "B"
+ },
+ {
+  "nr": "24o",
+  "task": "Informarea documentată, pe mail, a DO și CEOO privind impactul normativului P118/1-2025 față de ofertă (verificare ce a luat în calcul oferta)",
+  "resp": "Gelu Spătaru",
+  "term": "de stabilit",
+  "intern": "de stabilit",
+  "livrabil": "Mail către DO și CEOO",
+  "temei": "Analiza claim PSI (12.12.2026)",
+  "obs": "Urmează după mailul către juridic (trimis 22.12.2026). Verificarea ofertei privind normativul aplicabil e și punct de analizat pentru juridic.",
+  "prio": "normal",
+  "faza": "B"
+ },
+ {
+  "nr": "24p",
+  "task": "Ședința proiectului la amplasament, 16.12.2026, ora 14:00, convocată de Supervizor (GHL-83/IE-9350/14.12.2026)",
+  "resp": "EREN CONS + Beneficiar + Supervizor",
+  "term": "16.12.2026",
+  "intern": "16.12.2026",
+  "livrabil": "Convocare GHL-83/IE-9350/14.12.2026",
+  "temei": "Contract servicii supervizare AP-10695/18.12.2025",
+  "obs": "S-a discutat cu Beneficiarul schimbarea normativului PSI; Beneficiarul a înțeles situația (confirmat de Gelu, 22.12.2026). De consemnat într-o minută sau pe mail, pentru dosarul revendicării (24m).",
+  "prio": "normal",
+  "stare": "realizat",
+  "realizat": "16.12.2026",
+  "faza": "B"
+ },
+ {
+  "nr": "24q",
+  "task": "Dosarul documentelor solicitate de Supervizor: verificare completitudine, completarea celor lipsă și transmiterea cu adresă de înaintare (folderul „19. SSM, Planul calității, etc, solicitate de Supervizor”)",
+  "resp": "Gelu Spătaru",
+  "term": "19.11.2026",
+  "intern": "23.12.2026",
+  "livrabil": "Lista documentelor transmise + adresă(e) de înaintare cu nr. de ieșire",
+  "temei": "CS cap. 7, 8.2, 11.2; CG 7.1, 16.2; minuta de deschidere GHL-83/IE-8898/16.11.2026 (pct. 01/07); minuta internă 16.12.2026",
+  "obs": "PREGĂTITE (fișiere din 11–18.12.2026; de confirmat transmiterea): Planul calității (10.11.2026) și planul de control PCVVI (= pct. 19, 20); Plan propriu SSM + formulare semnate (identificare antreprenor, începere activitate, evidența lucrătorilor, evidența EM, Lista EIP) (= pct. 21); Plan de prevenire și combatere a situațiilor de urgență; Planul de management al deșeurilor (= pct. 22); Planul de management de mediu; Plan de prevenire și combatere a poluărilor accidentale; Program de lucru pe timp friguros. BIBLIOTECI de selectat cele aplicabile: proceduri tehnice de execuție (114) și formulare PTE / carte tehnică (45 + opis). LIPSESC din folder: Planul de management al riscurilor (pct. 23), planul de trafic și organizare de șantier (24b), asigurările (pct. 3; minuta 16.11, pct. 01/07). Termenul din ședința de demarare (19.11.2026) a fost depășit; termenul intern 23.12.2026 e propus, de confirmat.",
+  "prio": "critic",
+  "faza": "B"
+ },
+ {
+  "nr": "24r",
+  "task": "Programul de Execuție actualizat lunar către Supervizor (grafic fizic și valoric + raport descriptiv), în primele 10 zile ale fiecărei luni, până la finalizarea lucrărilor",
+  "resp": "Gelu Spătaru",
+  "term": "10.01.2027",
+  "intern": "08.01.2027",
+  "livrabil": "Grafic fizic și valoric actualizat, cu adresă de înaintare",
+  "temei": "CG 17.11; minuta de deschidere GHL-83/IE-8898/16.11.2026, pct. 01/05; minuta internă 05.11.2026, acț. 16; minuta Supervizorului 16.12.2026, pct. 7 (permanent, până pe 10 ale lunii)",
+  "obs": "Acțiune recurentă, lunar până pe data de 10. Prima actualizare: 10.01.2027. Se prezintă în comparație cu Programul de Referință (cel din 05.12.2026, după acceptarea de către Supervizor), cu diferențele, cauzele și măsurile. Supervizorul analizează în 5 zile; lipsa răspunsului = acceptare.",
+  "prio": "normal",
+  "faza": "B"
+ },
+ {
+  "nr": "24s",
+  "task": "Minuta Supervizorului din 16.12.2026 (GHL-83/IE-9402) nu consemnează discuția cu Beneficiarul despre schimbarea normativului PSI (pct. 8 și 10 „N/A”): cerere de completare a minutei sau confirmare scrisă către Supervizor, cu copie Beneficiar",
+  "resp": "Gelu Spătaru",
+  "term": "de stabilit",
+  "intern": "29.12.2026",
+  "livrabil": "Adresă către Supervizor (copie Beneficiar) cu solicitarea de completare / confirmare",
+  "temei": "Minuta 16.12.2026, pct. 8–10; CG 69a.1; notificarea 24m",
+  "obs": "Minuta, semnată de toți cei 10 participanți, nu menționează adresa BEMEL E.P.2026.0069/11.12.2026 și nici faptul că Beneficiarul a înțeles situația. Pentru dosarul revendicării e util ca discuția să fie consemnată. Se verifică dacă minuta are termen de formulat obiecții; se corelează cu avizul juridicului (24m).",
+  "prio": "critic",
+  "faza": "B"
+ },
+ {
+  "nr": "24t",
+  "task": "SC VESTINSTAL SRL (subcontractant instalații electrice; expert cheie Dima Valentin) apare în minuta Supervizorului: acordul AC pentru subcontractantul nou și declararea lui",
+  "resp": "Gelu Spătaru",
+  "term": "de stabilit",
+  "intern": "30.12.2026",
+  "livrabil": "Cerere acord AC + contract de subcontractare/declarații",
+  "temei": "Minuta 16.12.2026, pct. 2; CG 7.4; ordinul de începere (subcontractant nou)",
+  "obs": "Un expert cheie (instalații electrice, ANRE) figurează ca subcontractant. Orice înlocuire de personal cheie și orice subcontractant nou necesită acordul Investitorului. Se verifică dacă există deja acord și dacă experiența contează la ofertă (40% experți cheie). Legat de 24i și 24j.",
+  "prio": "normal",
+  "faza": "B"
+ },
+ {
+  "nr": "24u",
+  "task": "Verificarea DTAD transmis la 02.12.2026 față de lista pieselor cerute de Consultant în minuta din 16.12.2026 (memoriu tehnic, fotografii, expertiză tehnică, deviz estimativ, planuri, releveu, plan de organizare de șantier cu memoriu justificativ)",
+  "resp": "BEMEL (verificare: Gelu Spătaru)",
+  "term": "de stabilit",
+  "intern": "28.12.2026",
+  "livrabil": "Listă de verificare piese DTAD; completări, dacă lipsesc piese",
+  "temei": "Minuta 16.12.2026, pct. 3 și 6",
+  "obs": "Investitorul declară că DTAD a fost transmis pentru autorizația de desființare la 02.12.2026. Atenție la planșa topografică vizată OCPI (pct. 25 din plan) și la planul de organizare de șantier cu memoriu justificativ (24b). Următorul pas: autorizația de desființare (pct. 32 din plan).",
   "prio": "normal",
   "faza": "B"
  }
@@ -2612,6 +2739,60 @@ function renderProdSedAcademia1() {
   document.getElementById('main').innerHTML = html;
 }
 
+var MINUTA_BEN1_URL = '';
+function renderMinutaBenAcademia1() {
+  _activateAcademiaItem('item-academia-minute-ben1');
+  ['sub-academia-minute','sub-academia-minute-beneficiar'].forEach(function(i){ var e=document.getElementById(i); if(e) e.classList.add('open'); });
+  ['chev-academia-minute','chev-academia-minute-beneficiar'].forEach(function(i){ var e=document.getElementById(i); if(e) e.classList.add('open'); });
+  var TH = 'padding:7px 8px;text-align:left';
+  var TD = 'padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top';
+  function card(title, inner){ return '<div class="proj-card" style="margin-bottom:12px"><div class="proj-card-header" style="background:#2C4A6E"><span style="font-size:13px;font-weight:600;color:#fff">'+title+'</span></div>'+inner+'</div>'; }
+  var html = '<div class="proj-header"><div class="proj-title">Minută ședință progres — 16.12.2026</div><div class="proj-meta">Academia Navală „Mircea cel Bătrân” · U.M. 02192 Constanța, ora 14:00 · întocmită de Consultant (GHALLARD SYS), nr. înreg. GHL-83/IE-9402/16.12.2026 · semnată de cei 10 participanți</div></div>';
+  if (MINUTA_BEN1_URL) {
+    html += '<div style="margin-bottom:12px"><a href="'+MINUTA_BEN1_URL+'" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:#6C3483;color:#fff;border-radius:var(--radius);font-size:12px;font-weight:600;text-decoration:none"><i class="ti ti-file-type-pdf"></i> Deschide minuta (PDF)</a></div>';
+  } else {
+    html += '<div style="margin-bottom:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:#E5E7EB;color:#6B7280;border-radius:var(--radius);font-size:12px;font-weight:600"><i class="ti ti-clock"></i> Link în așteptare</span></div>';
+  }
+  html += '<div style="background:#FFF8E1;border-left:3px solid #B7791F;border-radius:6px;padding:8px 12px;font-size:11px;color:#7A5B12;margin-bottom:14px"><b>Atenție:</b> minuta nu consemnează discuția despre schimbarea normativului PSI (pct. 8 și 10 sunt „N/A”). Pentru dosarul revendicării se cere completarea minutei sau o confirmare scrisă (Plan contract, 24s).</div>';
+  var part = [['Militaru Florian','GHALLARD SYS','Consultant'],['Gheorghe Viorica','GHALLARD SYS','Consultant'],['Martin Felicia','GHALLARD SYS','Consultant'],['Ivănescu Andreea','BEMEL AG','Proiectant'],['Nicola Cristian','BEMEL AG','Proiectant'],['Ene Alexandru','EREN CONS','Antreprenor'],['Spătaru Gelu','EREN CONS','Antreprenor'],['Tărăbuș Ana-Maria','Academia Navală','Investitor'],['Olteanu Cătălina','Academia Navală','Investitor'],['Lt. cdor. Schipor Cătălin','Academia Navală','Investitor']];
+  var t = '<div class="proj-card-body" style="padding:0;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#2E5090;color:#fff"><th style="'+TH+'">Nume</th><th style="'+TH+'">Companie</th><th style="'+TH+'">Calitate</th></tr>';
+  part.forEach(function(x){ t += '<tr><td style="'+TD+'">'+x[0]+'</td><td style="'+TD+'">'+x[1]+'</td><td style="'+TD+'">'+x[2]+'</td></tr>'; });
+  t += '</table></div>';
+  html += card('Participanți (10)', t);
+  var pts = [
+    ['1','Acceptarea minutei ședinței anterioare','—','N/A'],
+    ['2','Mobilizarea proiectantului: 7 proiectanți și 2 verificatori de proiect BEMEL. DTAD: Monica Nicula (arhitect șef, expert cheie), Cristian Nicula (construcții civile, expert cheie), Gabriela Marinescu (devize, non-cheie, EREN CONS), arh. Andreea Ivănescu și Andreea Cavalgiu (non-cheie). Documentații avize: Monica Nicula, Dima Valentin (instalații electrice ANRE, expert cheie, subcontractant SC VESTINSTAL SRL), Alexandru Ghiuș (instalații sanitare), Andreea Ivănescu, Andreea Cavalgiu. Verificatori de proiect: ing. Boldișor Mircea și ing. Gabriel Ivan (colaboratori BEMEL).','—','—'],
+    ['3','Evoluția proiectării: Investitorul declară că la 02.12.2026 a fost transmis DTAD pentru obținerea autorizației de desființare.','Antreprenor, Investitor','conf. Contract'],
+    ['4','SSM, trafic, mediu: Proiectantul a transmis Beneficiarului și Supervizorului, spre verificare, Planul general de sănătate și securitate în muncă (HG 300/2006, art. 12, 13, 14, 51 și 52).','Proiectant','conf. Contract'],
+    ['5','Controlul calității','—','N/A'],
+    ['6','Proiectare / DTAD, conținut cerut: piese scrise (memoriu tehnic, fotografii color ale fațadelor, expertiză tehnică de la expert atestat, deviz estimativ) și piese desenate (plan de încadrare, plan de situație cu planșă topografică vizată OCPI, plan al construcțiilor subterane, releveu 1:100 sau 1:50, secțiuni, fațade, organizare de șantier cu plan și memoriu justificativ).','—','—'],
+    ['7','Graficul de execuție: Antreprenorul a transmis graficul în termenul legal. Lunar, până pe 10, Antreprenorul prezintă Investitorului și Consultantului graficul actualizat (Gantt și raport descriptiv).','Antreprenor','permanent, 10 ale lunii'],
+    ['8–10','Probleme contractuale, aspecte financiare, alte probleme','—','N/A'],
+    ['11','Data următoarei ședințe de progres','Consultant','se comunică ulterior']
+  ];
+  t = '<div class="proj-card-body" style="padding:0;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#2E5090;color:#fff"><th style="'+TH+'">Nr.</th><th style="'+TH+'">Subiect discutat</th><th style="'+TH+'">Responsabil</th><th style="'+TH+'">Termen</th></tr>';
+  pts.forEach(function(x){ t += '<tr><td style="'+TD+';font-weight:600">'+x[0]+'</td><td style="'+TD+'">'+x[1]+'</td><td style="'+TD+';white-space:nowrap">'+x[2]+'</td><td style="'+TD+';white-space:nowrap">'+x[3]+'</td></tr>'; });
+  t += '</table></div>';
+  html += card('Puncte consemnate', t);
+  var ac = [
+    ['Completarea minutei sau confirmare scrisă privind schimbarea normativului PSI','Gelu Spătaru','29.12.2026','24s'],
+    ['Acord AC și declarare pentru SC VESTINSTAL SRL (instalații electrice, expert cheie Dima Valentin)','Gelu Spătaru','30.12.2026','24t'],
+    ['Verificarea DTAD transmis la 02.12.2026 față de lista pieselor din pct. 6 (topografic OCPI, POS cu memoriu)','BEMEL / Gelu Spătaru','28.12.2026','24u'],
+    ['Clarificarea verificatorilor de proiect (minuta: 2; lista din plan: 5)','BEMEL','de stabilit','14'],
+    ['Urmărirea autorizației de desființare (DTAD transmis de Investitor la 02.12.2026)','Investitor / Gelu Spătaru','de stabilit','32'],
+    ['Programul de Execuție actualizat lunar, prima dată până pe 10.01.2027','Gelu Spătaru','10.01.2027','24r'],
+    ['Planul general SSM al proiectantului: urmărirea verificării; planul propriu SSM al Antreprenorului și celelalte planuri','Gelu Spătaru','23.12.2026','24q'],
+    ['Data următoarei ședințe: de comunicat de Consultant','Consultant','—','—']
+  ];
+  t = '<div class="proj-card-body" style="padding:0;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#2E5090;color:#fff"><th style="'+TH+'">De făcut</th><th style="'+TH+'">Responsabil</th><th style="'+TH+'">Termen</th><th style="'+TH+'">Plan</th></tr>';
+  ac.forEach(function(x){ t += '<tr><td style="'+TD+'">'+x[0]+'</td><td style="'+TD+';white-space:nowrap">'+x[1]+'</td><td style="'+TD+';white-space:nowrap;font-weight:600">'+x[2]+'</td><td style="'+TD+';text-align:center">'+x[3]+'</td></tr>'; });
+  t += '</table></div>';
+  html += card('Ce avem de făcut (din minută, trecut în Plan contract; responsabili și termene propuse, de confirmat)', t);
+  html += '<button class="open-fisa-btn" onclick="renderProjHome(\'academia\')"><i class="ti ti-arrow-left"></i> Înapoi la proiect</button>';
+  html += '<div class="page-footer">PM Hub · EREN CONS SRL · 2026 · Sursă: Minuta ședinței de progres din 16.12.2026, GHL-83/IE-9402/16.12.2026</div>';
+  document.getElementById('main').innerHTML = html;
+}
+
 function renderSL12() {
   document.querySelectorAll('.submenu-item').forEach(function(i){ i.classList.remove('active'); });
   var item = document.getElementById('item-campus-sl12');
@@ -3203,6 +3384,16 @@ function renderDocContract(proj) {
 // automat cronologic invers (cel mai recent primul) după cheia "k" (AAAALLZZ + rang zi).
 var DOCBENEF_DIR = '13. Documente transmise de beneficiar/';
 var DOCS_BENEF = [
+  { k:202612231, d:'23.12.2026', cat:'ADRESĂ EREN', nr:'14154', serie:'EREN',
+    titlu:'Răspuns EREN la AE-1860 — acord de semnare a actului adițional pentru ajustarea prețurilor (cl. 48, subcl. 37.3)',
+    desc:'Adresa EREN CONS nr. 14154/23.12.2026 către MApN – UM 02311 Constanța (în atenția Domnului Comandant; copie Supervizor, Lt. ing. Eduard Pîrvan, subcl. 4.4), semnată Gelu Spătaru. Răspunde la adresa Beneficiarului AE-1860/22.12.2026, care la rândul ei răspundea adresei EREN nr. 14135/18.12.2026. EREN comunică: (1) este de acord să semneze actul adițional având ca obiect majorarea Prețului Contractului cu sumele rezultate din ajustarea prețurilor potrivit Clauzei 48, în conformitate cu subclauza 37.3 din Condițiile Generale; (2) solicită transmiterea actului adițional, urmând ca după verificare să-l returneze semnat în termenul de 10 zile de la transmitere prevăzut de subclauza 37.3. Rămâne de la Beneficiar: draftul actului adițional. Nu se abordează în adresă actualizarea garanției de bună execuție cerută prin AE-1860 — de clarificat separat, după primirea draftului. Termen EREN: 10 zile de la primirea draftului actului adițional (subcl. 37.3).',
+    color:'#1A5276', bg:'#EAF2F8', icon:'ti-file-export',
+    url:'https://drive.google.com/file/d/1H8lPfyQC9VyUOVfv7oqfqLoZ1bBvNDl3/view?usp=sharing' },
+  { k:202612221, d:'22.12.2026', cat:'FINANCIAR', nr:'AE-1860', serie:'AE',
+    titlu:'Răspuns privind aplicarea ajustării prețurilor — plata peste valoarea angajată se face doar după act adițional; se cere actualizarea garanției de bună execuție',
+    desc:'Emailul U.M. 02311 din 22.12.2026 (AE-1860) către EREN CONS (gelu.spataru, lucian.linta, alexandru.ene, gabriel.peltea, adrian.pepine), subiect „Răspuns cu privire la aplicarea ajustării prețurilor aferente Acordului contractual nr. A 997/01.08.2025”. Referință: adresa EREN AE-1838/18.12.2026, respectiv nr. 14135/18.12.2026, prin care EREN a solicitat plata ajustării prețului fără încheierea unui act adițional. Poziția Beneficiarului: plata părții care depășește valoarea angajată prin Contract este condiționată de încheierea unui act adițional. Motive: (1) ajustarea calculată potrivit clauzei 48 reprezintă aplicarea directă a unei clauze de revizuire; răspunsul nu contestă mecanismul de ajustare și nu presupune renegocierea formulei, dar ajustarea unor prețuri semnifică majorarea valorii Contractului, deci pentru plată trebuie încheiat un act adițional care consemnează suma majorată; (2) art. 1 alin. (8) din Instrucțiunea ANAP nr. 1/2021: în cazul unei formule de ajustare prevăzute explicit în contract, acordul de voință este exprimat prin semnarea contractului; alin. (9): când este necesar un angajament bugetar suplimentar, orice creștere a valorii contractului se consemnează prin act adițional; (3) valoarea angajată reprezenta o depășire față de valoarea asumată contractual, deci e necesar un angajament suplimentar; (4) art. 14 alin. (3) din Legea nr. 500/2002 privind finanțele publice: nicio cheltuială din fonduri publice nu poate fi angajată, ordonanțată și plătită dacă nu este aprobată potrivit legii și nu are prevedere bugetară; (5) definiția Prețului Contractului (HG 1/2018) include orice modificare ulterioară semnării realizată prin act adițional. Pași: după verificarea calculului și asigurarea creditelor bugetare, Beneficiarul transmite proiectul actului adițional; plata sumelor care depășesc valoarea angajată se face după încheierea acestuia. Se cere EREN să confirme disponibilitatea de a semna actul adițional și să actualizeze Garanția de Bună Execuție proporțional cu majorarea Prețului Contractului. Beneficiarul precizează că încheierea actului adițional nu este o amânare a plății, iar răspunsul nu constituie recunoaștere a cuantumului solicitat și nici renunțare la drepturile sau apărările sale. De făcut: confirmare scrisă a disponibilității de semnare a actului adițional; pregătirea actualizării garanției de bună execuție; urmărirea proiectului de act adițional.',
+    color:'#854F0B', bg:'#FAEEDA', icon:'ti-file-percent',
+    url:'https://drive.google.com/file/d/1EGpVI3Ip5HPNYvE9J6V8YstQKHgipK8x/view?usp=sharing' },
   { k:202612111, d:'11.12.2026', cat:'REVENDICARE', nr:'A5-1417', serie:'A5',
     titlu:'Decizia Supervizorului nr. 01 — ANULAREA respingerii Revendicării nr. 4 (A5-1348) și CONTINUAREA Revendicării nr. 4 (cl. 69.a2 iv)',
     desc:'Decizia Supervizorului nr. 01, U.M. 02311 (cl. 69c.2 și 70.2), nr. A5-1417/11.12.2026, adresată EREN CONS SRL, având în vedere Minuta ședinței de conciliere pe Revendicarea nr. 4 (A-1613/10.12.2026). Supervizorul decide: (1) ANULAREA Deciziei Supervizorului privind respingerea Revendicării Antreprenorului nr. 4, înregistrată la U.M. 02311 cu nr. A5-1348/13.11.2026; (2) CONTINUAREA Revendicării Antreprenorului nr. 4, conform clauzei 69.a2 iv), considerându-se data limită de actualizare a detaliilor ca fiind data de 10 a fiecărei luni calendaristice; (3) data de referință se calculează ca fiind 30 de zile înainte de emiterea Notificării Revendicării nr. 4 din 30.10.2026 (adică 30.09.2026). Efect: respingerea din 13.11.2026 dispare, iar Revendicarea nr. 4 (liste suplimentare) rămâne deschisă, de tip continuu. Termen recurent pentru EREN: actualizarea detaliilor revendicării în fiecare lună, până la data de 10. Semnat: Șeful U.M. 02311 Constanța, Col. Costin-Emil Stoica; Reprezentant Supervizor Lt. ing. Eduard Pîrvan; P.c.c. consilier juridic Monica Băiceanu.',
